@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import shutil
 import subprocess
 from pathlib import Path
 from typing import Any
@@ -62,7 +61,8 @@ def test_a_repository_that_is_gone_or_replaced_is_noticed_at_once(registered: di
     assert registered["health"]() == "MOVED_OR_MISSING"
 
     other = _repository(tmp_path / "other", "a different project")
-    shutil.copytree(other, registered["repo"])
+    # Moved, not copied: Git may still run its background maintenance there, and a copy trips over its lock file.
+    other.rename(registered["repo"])
     assert registered["health"]() == "MOVED_OR_MISSING"  # another root commit is another repository
 
 

@@ -13,6 +13,7 @@ import shutil
 import sqlite3
 import stat
 import sys
+import time
 import types
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -284,6 +285,18 @@ def test_the_engine_stops_on_the_stop_file_and_takes_no_new_jobs(tmp_path: Path)
     assert jobs.state_counts(db)[jobs.QUEUED] == 1
 
 
+def _remove_directory(folder: Path) -> None:
+    """Delete a folder an Engine still writes to: Windows refuses while a background thread has the log open."""
+    deadline = time.monotonic() + 10.0
+    while folder.exists():
+        try:
+            shutil.rmtree(folder)
+        except OSError:
+            if time.monotonic() >= deadline:
+                raise
+            time.sleep(0.02)
+
+
 def test_the_engine_exits_when_its_data_directory_is_gone(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -305,7 +318,7 @@ def test_the_engine_exits_when_its_data_directory_is_gone(
         clock.sleep(seconds)
         monotonic.sleep(seconds)
         if home.is_dir():
-            shutil.rmtree(home)  # the data directory disappears under the running Engine
+            _remove_directory(home)  # the data directory disappears under the running Engine
 
     result = _run(db, home, stop_after=None, clock=clock, monotonic=monotonic, sleep=sleep)
 
