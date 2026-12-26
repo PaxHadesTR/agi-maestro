@@ -284,7 +284,9 @@ def test_rapid_a_b_a_changes_do_not_collide(db: Path) -> None:
     assert cat.latest_snapshot(db)["snapshot_id"] == a2["snapshot_id"] == cat.catalog_state(db)["last_snapshot_id"]
 
 
-def test_read_helpers_never_create_files_and_tolerate_old_schema(tmp_path: Path) -> None:
+def test_read_helpers_never_create_files_and_tolerate_old_schema(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     missing = tmp_path / "missing" / "auditor.db"
     assert cat.known_model_lines(missing) is None and cat.latest_snapshot(missing) is None
     assert not missing.parent.exists()
@@ -296,7 +298,11 @@ def test_read_helpers_never_create_files_and_tolerate_old_schema(tmp_path: Path)
     assert cat.latest_snapshot(old) is None and cat.catalog_state(old) is None
     # No measured table either: the read helper reports it instead of raising (ADR 0011 §8).
     assert cat.routing_table_health(old)["status"] == "INVALID"
+    # The answer depends on `agy` being installed, so the test says it instead of asking this computer.
+    monkeypatch.setattr(cat, "agy_executable", lambda: "agy")
     assert cat.catalog_overview(old)["catalog"]["last_status"] == "NEVER_SYNCED"
+    monkeypatch.setattr(cat, "agy_executable", lambda: None)
+    assert cat.catalog_overview(old)["catalog"]["last_status"] == "NOT_INSTALLED"
 
 
 def test_invalid_timeout_is_recorded_as_error(db: Path) -> None:
