@@ -1,0 +1,68 @@
+{
+  "generated_at": "2026-12-12T10:00:00+00:00",
+  "project_key": "alpha",
+  "auto_suppress": {
+    "enabled": true,
+    "project_key": "alpha",
+    "notice": "",
+    "disable_command": "agimaestro learning disable --project alpha"
+  },
+  "count": 1,
+  "active_count": 1,
+  "rules": [
+    {
+      "rule_id": "LRULE-20261201T100000Z-1a2b3c4d",
+      "project_key": "alpha",
+      "check_id": "STYLE-LOGGING",
+      "file_path": "src/worker.py",
+      "group_id": "grp-1",
+      "exemplar_finding_id": "F-100",
+      "provider": "deterministic",
+      "model": "",
+      "threshold": 0.85,
+      "dismissals": 3,
+      "runs": 3,
+      "applies": 0,
+      "run_ids": ["RUN-1", "RUN-2", "RUN-3"],
+      "first_dismissed_at": "2026-11-15T10:00:00.000000+00:00",
+      "last_dismissed_at": "2026-12-10T10:00:00.000000+00:00",
+      "expires_at": "2027-03-10T10:00:00.000000+00:00",
+      "expired": false,
+      "state": "ACTIVE",
+      "active": true,
+      "suppressed_findings": 2,
+      "undo_command": "agimaestro learning undo LRULE-20261201T100000Z-1a2b3c4d"
+    }
+  ],
+  "tombstones": [
+    {
+      "tombstone_id": "LTOMB-20261205T100000Z-5e6f7a8b",
+      "project_key": "alpha",
+      "check_id": "SEC-AUTH",
+      "file_path": "src/auth.py",
+      "group_id": "grp-2",
+      "rule_id": "LRULE-old",
+      "reason": "undone by owner",
+      "created_at": "2026-12-05T10:00:00.000000+00:00"
+    }
+  ],
+  "tombstone_count": 1,
+  "routing": {
+    "generated_at": "2026-12-12T10:00:00+00:00",
+    "min_samples": 5,
+    "count": 1,
+    "measured_count": 1,
+    "pairs": [
+      {
+        "check_family": "SEC",
+        "writer": "codex:gpt-5",
+        "samples": 6,
+        "verified": 5,
+        "success_rate": 0.833333,
+        "measured": true
+      }
+    ],
+    "families": ["SEC"],
+    "writers": ["codex:gpt-5"]
+  }
+}

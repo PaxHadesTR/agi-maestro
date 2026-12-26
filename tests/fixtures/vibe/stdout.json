@@ -1,0 +1,201 @@
+[
+  {
+    "id": "user-turn-c777334b33814491a97d1fc17b1aff82-1",
+    "sessionId": "e35847b4-eb38-e5a9-b534-1232aed11769",
+    "turnId": "turn-c777334b33814491a97d1fc17b1aff82",
+    "inputEntryId": null,
+    "createdAt": 1795787843293,
+    "updatedAt": 1795787843293,
+    "generationStatus": "completed",
+    "relatedEntryId": null,
+    "type": "message",
+    "role": "user",
+    "content": [
+      {
+        "type": "text",
+        "text": "Read hello.txt and reply with only a JSON object {answer: <the number>}."
+      }
+    ],
+    "source": "turn_start",
+    "userDisplayContent": null,
+    "outcome": null
+  },
+  {
+    "id": "reasoning-048623c9-6aea-5678-85c0-0328c35949de-0",
+    "sessionId": "e35847b4-eb38-e5a9-b534-1232aed11769",
+    "turnId": "turn-c777334b33814491a97d1fc17b1aff82",
+    "inputEntryId": "user-turn-c777334b33814491a97d1fc17b1aff82-1",
+    "createdAt": 1795787844984,
+    "updatedAt": 1795787844984,
+    "generationStatus": "completed",
+    "relatedEntryId": null,
+    "type": "reasoning",
+    "text": "Let me look at the working directory for hello.txt.",
+    "summary": [],
+    "outcome": {
+      "type": "committed"
+    }
+  },
+  {
+    "id": "effect-063bf4d1-985c-5fe2-b919-09cba50a8084",
+    "sessionId": "e35847b4-eb38-e5a9-b534-1232aed11769",
+    "turnId": "turn-c777334b33814491a97d1fc17b1aff82",
+    "inputEntryId": "user-turn-c777334b33814491a97d1fc17b1aff82-1",
+    "createdAt": 1795787845035,
+    "updatedAt": 1795787845121,
+    "generationStatus": "completed",
+    "relatedEntryId": null,
+    "type": "effect",
+    "title": "file_system.bash",
+    "detail": {
+      "toolName": "file_system.bash",
+      "display": {
+        "summary": "bash: ls -la \"/c/Users/user/AppData/Local/Temp/claude/5e313928e7d409df/930d1056-6bf0-4dda-878e-c4802b2b6b5f/scratchpad/vibeprobe/work\"",
+        "content": null,
+        "suffix": "",
+        "verb": "Running",
+        "message": "ls -la \"/c/Users/user/AppData/Local/Temp/claude/5e313928e7d409df/930d1056-6bf0-4dda-878e-c4802b2b6b5f/scratchpad/vibeprobe/work\"",
+        "settledVerb": "Ran",
+        "settledMessage": "ls -la \"/c/Users/user/AppData/Local/Temp/claude/5e313928e7d409df/930d1056-6bf0-4dda-878e-c4802b2b6b5f/scratchpad/vibeprobe/work\"",
+        "statusText": "Running command"
+      },
+      "kind": "shell",
+      "input": {
+        "command": "ls -la \"/c/Users/user/AppData/Local/Temp/claude/5e313928e7d409df/930d1056-6bf0-4dda-878e-c4802b2b6b5f/scratchpad/vibeprobe/work\""
+      }
+    },
+    "state": {
+      "status": "failed",
+      "error": {
+        "message": "Tool execution denied by approval policy",
+        "code": "tool_denied",
+        "details": null
+      },
+      "output": {
+        "type": "failure",
+        "content": [],
+        "_meta": {
+          "approval": {
+            "approvalSource": "never",
+            "approvalType": "never",
+            "decision": "skip"
+          }
+        },
+        "error": {
+          "code": "tool_denied",
+          "message": "Tool execution denied by approval policy",
+          "retryable": false
+        }
+      },
+      "outputText": "",
+      "durationMs": 0.0,
+      "display": {
+        "success": false,
+        "verb": "",
+        "message": "Tool execution denied by approval policy",
+        "warnings": [],
+        "approvalNote": null,
+        "suffix": ""
+      },
+      "decision": "skip",
+      "approvalType": "never",
+      "approvalSource": "never"
+    }
+  },
+  {
+    "id": "reasoning-7e383556-841c-5913-82cd-9277c3c1a5ae-0",
+    "sessionId": "e35847b4-eb38-e5a9-b534-1232aed11769",
+    "turnId": "turn-c777334b33814491a97d1fc17b1aff82",
+    "inputEntryId": "user-turn-c777334b33814491a97d1fc17b1aff82-1",
+    "createdAt": 1795787846346,
+    "updatedAt": 1795787846346,
+    "generationStatus": "completed",
+    "relatedEntryId": null,
+    "type": "reasoning",
+    "text": "Bash denied. Try read_file.",
+    "summary": [],
+    "outcome": {
+      "type": "committed"
+    }
+  },
+  {
+    "id": "effect-ab10e2da-f8c4-5833-9347-3380fcd3206a",
+    "sessionId": "e35847b4-eb38-e5a9-b534-1232aed11769",
+    "turnId": "turn-c777334b33814491a97d1fc17b1aff82",
+    "inputEntryId": "user-turn-c777334b33814491a97d1fc17b1aff82-1",
+    "createdAt": 1795787846388,
+    "updatedAt": 1795787846485,
+    "generationStatus": "completed",
+    "relatedEntryId": null,
+    "type": "effect",
+    "title": "file_system.read_file",
+    "detail": {
+      "toolName": "file_system.read_file",
+      "display": {
+        "summary": "Reading hello.txt",
+        "content": null,
+        "suffix": "",
+        "verb": "Reading",
+        "message": "hello.txt",
+        "settledVerb": "Read",
+        "settledMessage": "hello.txt",
+        "statusText": "Reading file"
+      },
+      "kind": "file_read",
+      "input": {
+        "filePath": "C:\\work\\repo\\hello.txt",
+        "offset": null,
+        "limit": 2000
+      }
+    },
+    "state": {
+      "status": "completed",
+      "output": {
+        "filePath": "C:\\work\\repo\\hello.txt",
+        "content": "The answer is 42.\r\n",
+        "numLines": 1,
+        "startLine": 1,
+        "requestedOffset": null,
+        "requestedLimit": 2000,
+        "totalLines": null,
+        "wasTruncated": false
+      },
+      "outputText": "",
+      "durationMs": 0.0,
+      "display": {
+        "success": true,
+        "verb": "Read",
+        "message": "1 line from hello.txt",
+        "warnings": [],
+        "approvalNote": null,
+        "suffix": ""
+      },
+      "decision": "execute",
+      "approvalType": "always",
+      "approvalSource": "config"
+    }
+  },
+  {
+    "id": "assistant-64f8b30c-68d8-55b7-bbf0-7f67463d9c70",
+    "sessionId": "e35847b4-eb38-e5a9-b534-1232aed11769",
+    "turnId": "turn-c777334b33814491a97d1fc17b1aff82",
+    "inputEntryId": "user-turn-c777334b33814491a97d1fc17b1aff82-1",
+    "createdAt": 1795787848151,
+    "updatedAt": 1795787848151,
+    "generationStatus": "completed",
+    "relatedEntryId": null,
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"answer\": 42}"
+      }
+    ],
+    "source": "harness",
+    "userDisplayContent": null,
+    "outcome": {
+      "type": "committed"
+    }
+  }
+]

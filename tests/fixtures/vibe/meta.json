@@ -1,0 +1,32 @@
+{
+  "session_id": "e35847b4-eb38-e5a9-b534-1232aed11769",
+  "parent_session_id": null,
+  "start_time": "2026-11-27T13:57:22.029000+00:00",
+  "end_time": "2026-11-27T13:57:28.151000+00:00",
+  "git_commit": null,
+  "git_branch": null,
+  "environment": {
+    "working_directory": "C:\\work\\repo"
+  },
+  "origin_directory": "C:\\work\\repo",
+  "username": "user",
+  "child_sessions": [],
+  "loops": [],
+  "title": null,
+  "title_source": "auto",
+  "bumped_at": "2026-11-27T13:57:23.385711+00:00",
+  "pinned_at": null,
+  "archived_at": null,
+  "unseen_at": "2026-11-27T13:57:28.178937+00:00",
+  "seen_at": null,
+  "experiments": null,
+  "config": {
+    "active_model": "deepseek-v4-flash",
+    "model_name": "deepseek-v4-1-flash-1017"
+  },
+  "runtime_path": "session_api",
+  "import_provenance": null,
+  "created_worktree": null,
+  "project": null,
+  "artifacts": []
+}

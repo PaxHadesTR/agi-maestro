@@ -1,0 +1,17 @@
+{
+  "configured": true,
+  "backend": "claude",
+  "model": "claude-sonnet-4-6",
+  "panel_supported": true,
+  "hint": null,
+  "running_turn": null,
+  "permission_mode": "manual",
+  "permission_modes_offered": [
+    "read",
+    "manual",
+    "auto",
+    "full"
+  ],
+  "workspace": [],
+  "workspace_refused": []
+}

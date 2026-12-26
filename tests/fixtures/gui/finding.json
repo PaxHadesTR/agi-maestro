@@ -1,0 +1,245 @@
+{
+  "finding_id": "F-20261212-001",
+  "project_key": "alpha",
+  "run_id": "RUN-20261212T090000Z",
+  "fingerprint": "fp-001",
+  "title": "Unchecked query parameter reaches SQL string",
+  "category": "security",
+  "check_id": "SEC-SQLI",
+  "subcategory": "injection",
+  "evidence_class": "E2",
+  "advisory_origin": null,
+  "issue_url": null,
+  "repro_json": null,
+  "benchmark_evidence_json": null,
+  "severity": "HIGH",
+  "confidence": "CONFIRMED",
+  "file_path": "src/app.py",
+  "symbol": "get_order",
+  "line_start": 42,
+  "line_end": 48,
+  "evidence": "cursor.execute(f'SELECT * FROM orders WHERE id={order_id}')",
+  "impact": "Allows SQL injection through the order identifier.",
+  "recommendation": "Use parameterized SQL queries instead of string interpolation.",
+  "evidence_hash": "evhash1",
+  "file_blob_hash": "blobhash1",
+  "first_seen_run_id": "RUN-20261212T090000Z",
+  "last_seen_run_id": "RUN-20261212T090000Z",
+  "lifecycle": "OPEN",
+  "verification_status": "VERIFIED",
+  "execution_eligible": true,
+  "remediation_safe": true,
+  "verification_run_id": "VRUN-1",
+  "verified_at": "2026-12-12 09:04:00",
+  "verifier_conversation_id": "vconv-1",
+  "evidence_validation_status": "VALID",
+  "snapshot_id": "SNAP-1",
+  "base_commit_sha": "0123456789abcdef",
+  "acceptance_criteria": "Parameterized query used",
+  "remediation_review": "Safe",
+  "technical_rationale": "Confirmed by independent verifier.",
+  "model_independent": 1,
+  "model_independence_level": "FAMILY",
+  "merge_method": "family",
+  "merged_sources_json": "[{\"check_id\": \"SEC-SQLI\", \"evidence_class\": \"E2\", \"execution_eligible\": 1, \"finding_id\": \"F-20261212-001\", \"fingerprint\": \"fp-001\", \"lifecycle\": \"OPEN\", \"origin\": \"agent\", \"repro_json\": null, \"role\": \"survivor\", \"tool_evidence_json\": null}, {\"check_id\": \"SEC-SQLI\", \"evidence_class\": \"E1\", \"execution_eligible\": 0, \"finding_id\": \"F-20261212-000\", \"fingerprint\": \"fp-000\", \"lifecycle\": \"OPEN\", \"origin\": \"tool\", \"repro_json\": null, \"role\": \"merged\", \"tool_evidence_json\": \"{\\\"tool\\\": \\\"semgrep\\\", \\\"version\\\": \\\"1.187.0\\\", \\\"rule_id\\\": \\\"python.sql.string-format\\\"}\"}]",
+  "merged_into_finding_id": null,
+  "suppression_rule_id": null,
+  "rubric_source": null,
+  "created_at": "2026-12-12 09:03:00",
+  "updated_at": "2026-12-12 09:04:00",
+  "active_decision": "APPLY",
+  "decision_note": "Fix in next release",
+  "source_origin": "CANONICAL",
+  "learned_rank": {
+    "score": 0.785714,
+    "basis": "project",
+    "applies": 3,
+    "dismissals": 0,
+    "project_decisions": 6,
+    "global_applies": 10,
+    "global_dismissals": 2,
+    "prior": 0.75,
+    "min_project_decisions": 5
+  },
+  "runtime_seen": {
+    "count": 4,
+    "last_seen_at": "2026-12-12 08:30:00",
+    "signatures": 1
+  },
+  "runtime_watch": {
+    "merged_at": "2026-12-12 10:00:00",
+    "gone_at": null,
+    "signatures": 1
+  },
+  "evidence_sources": {
+    "tool": {
+      "tool": "semgrep",
+      "version": "1.187.0",
+      "rule_id": "python.sql.string-format"
+    },
+    "repro": {},
+    "benchmark": {}
+  },
+  "file_pointer": {
+    "path": "src/app.py",
+    "symbol": "get_order",
+    "line_start": 42,
+    "line_end": 48,
+    "blob_hash": "blobhash1"
+  },
+  "decisions": [
+    {
+      "decision_id": 1,
+      "run_id": "RUN-20261212T090000Z",
+      "decision": "DISMISS",
+      "note": "Initial triage",
+      "actor": "user",
+      "actor_kind": "terminal",
+      "channel": "terminal",
+      "superseded": true,
+      "created_at": "2026-12-12 09:10:00"
+    },
+    {
+      "decision_id": 2,
+      "run_id": "RUN-20261212T090000Z",
+      "decision": "APPLY",
+      "note": "Fix in next release",
+      "actor": "user",
+      "actor_kind": "chat",
+      "channel": "chat",
+      "superseded": false,
+      "created_at": "2026-12-12 09:15:00"
+    }
+  ],
+  "merges": {
+    "into": null,
+    "method": "family",
+    "from": [
+      {
+        "finding_id": "F-20261212-001",
+        "role": "survivor",
+        "origin": "agent",
+        "evidence_class": "E2",
+        "check_id": "SEC-SQLI",
+        "fingerprint": "fp-001",
+        "lifecycle": "OPEN",
+        "execution_eligible": 1,
+        "tool_evidence_json": null,
+        "repro_json": null
+      },
+      {
+        "finding_id": "F-20261212-000",
+        "role": "merged",
+        "origin": "tool",
+        "evidence_class": "E1",
+        "check_id": "SEC-SQLI",
+        "fingerprint": "fp-000",
+        "lifecycle": "OPEN",
+        "execution_eligible": 0,
+        "tool_evidence_json": "{\"tool\": \"semgrep\", \"version\": \"1.187.0\", \"rule_id\": \"python.sql.string-format\"}",
+        "repro_json": null
+      }
+    ]
+  },
+  "repairs": [
+    {
+      "exec_id": "EXEC-1",
+      "status": "VERIFIED",
+      "final_writer": "claude:sonnet",
+      "test_isolation": "auto",
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "claude:sonnet",
+          "outcome": "TESTS_FAILED",
+          "reason": "The query test failed on empty input.",
+          "tool_recheck": "TOOL_STILL_FINDS",
+          "tool_recheck_detail": {
+            "tool": "semgrep",
+            "version": "1.187.0",
+            "rule": "python.sql.string-format",
+            "reason": "Pattern still present"
+          }
+        },
+        {
+          "attempt": 2,
+          "model": "claude:sonnet",
+          "outcome": "VERIFIED",
+          "reason": "Parameterized query verified.",
+          "benchmark_recheck": "passed",
+          "benchmark_recheck_detail": {
+            "name": "hot-path",
+            "metric": "p95",
+            "measurement_id": "M-1"
+          },
+          "ui_recheck": "passed",
+          "ui_recheck_detail": {
+            "kind": "A11Y",
+            "signature": "s1",
+            "pages": ["/"],
+            "flows": ["login"]
+          }
+        }
+      ],
+      "review": {
+        "reviewer": "codex:gpt",
+        "verdict": "approve",
+        "independence": "FAMILY",
+        "issues": []
+      },
+      "escalated": false,
+      "e3": {
+        "eligible": false,
+        "reason": "not E3"
+      },
+      "created_at": "2026-12-12 09:20:00",
+      "updated_at": "2026-12-12 09:25:00",
+      "execution": {
+        "run_id": "RUN-20261212T090000Z",
+        "status": "COMPLETED",
+        "started_at": "2026-12-12 09:20:00",
+        "finished_at": "2026-12-12 09:25:00"
+      }
+    }
+  ],
+  "rechecks": [
+    {
+      "kind": "tool",
+      "status": "TOOL_STILL_FINDS",
+      "detail": {
+        "tool": "semgrep",
+        "version": "1.187.0",
+        "rule": "python.sql.string-format",
+        "reason": "Pattern still present"
+      },
+      "attempt": 1,
+      "exec_id": "EXEC-1",
+      "at": "2026-12-12 09:25:00"
+    },
+    {
+      "kind": "benchmark",
+      "status": "passed",
+      "detail": {
+        "name": "hot-path",
+        "metric": "p95",
+        "measurement_id": "M-1"
+      },
+      "attempt": 2,
+      "exec_id": "EXEC-1",
+      "at": "2026-12-12 09:25:00"
+    },
+    {
+      "kind": "ui",
+      "status": "passed",
+      "detail": {
+        "kind": "A11Y",
+        "signature": "s1",
+        "pages": ["/"],
+        "flows": ["login"]
+      },
+      "attempt": 2,
+      "exec_id": "EXEC-1",
+      "at": "2026-12-12 09:25:00"
+    }
+  ]
+}

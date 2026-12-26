@@ -1,0 +1,15 @@
+name: An idea
+description: Something the program should do, or do differently.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The situation first, the solution second. "I audit six projects and ..." helps more than a design.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?

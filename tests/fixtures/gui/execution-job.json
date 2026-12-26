@@ -1,0 +1,64 @@
+{
+  "job_id": "JOB-20261212T101500Z-5e6f7a8b",
+  "kind": "execution",
+  "project_key": "alpha",
+  "state": "SUCCEEDED",
+  "step": "execution:EXEC-20261212T101500Z-1a2b3c4d",
+  "priority": 0,
+  "attempts": 1,
+  "max_attempts": 5,
+  "wake_count": 0,
+  "not_before": null,
+  "pid": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-12T10:15:00.000000+00:00",
+  "started_at": "2026-12-12T10:15:01.000000+00:00",
+  "finished_at": "2026-12-12T10:18:20.000000+00:00",
+  "updated_at": "2026-12-12T10:18:20.000000+00:00",
+  "error": null,
+  "command": null,
+  "dedupe_key": "execution:alpha",
+  "parent_job_id": null,
+  "schedule_id": null,
+  "lease_owner": null,
+  "lease_expires_at": null,
+  "heartbeat_at": null,
+  "process_start": null,
+  "payload": {
+    "project_key": "alpha",
+    "run_id": "RUN-20261212T090000Z",
+    "approval_id": "APPR-20261212T101400Z-9a8b7c6d",
+    "exec_id": "EXEC-20261212T101500Z-1a2b3c4d",
+    "trigger": "gui"
+  },
+  "result": {
+    "status": "COMPLETED",
+    "exec_id": "EXEC-20261212T101500Z-1a2b3c4d",
+    "project_key": "alpha",
+    "run_id": "RUN-20261212T090000Z",
+    "verified_finding_ids": [
+      "F-20261212-001"
+    ],
+    "rolled_back_finding_ids": [],
+    "skipped_reconciliation_ids": [],
+    "review_branch": "audit-fix/alpha-20261212-101500"
+  },
+  "budget": {
+    "scope": "JOB-20261212T101500Z-5e6f7a8b",
+    "kind": "execution",
+    "pools": [],
+    "default_limits": null
+  },
+  "steps": [
+    {
+      "name": "execution:EXEC-20261212T101500Z-1a2b3c4d",
+      "state": "SUCCEEDED",
+      "started_at": "2026-12-12T10:15:01.000000+00:00",
+      "finished_at": "2026-12-12T10:18:20.000000+00:00"
+    }
+  ],
+  "log_tail": [
+    "2026-12-12T10:15:01Z execution:EXEC-20261212T101500Z-1a2b3c4d started",
+    "2026-12-12T10:18:20Z execution:EXEC-20261212T101500Z-1a2b3c4d finalized on audit-fix/alpha-20261212-101500"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "jobs": [
+    {
+      "job_id": "JOB-20261212T100000Z-1a2b3c4d",
+      "kind": "audit",
+      "project_key": "alpha",
+      "state": "RUNNING",
+      "step": "verify",
+      "priority": 0,
+      "attempts": 1,
+      "max_attempts": 3,
+      "not_before": null,
+      "pid": 4300,
+      "cancel_requested": false,
+      "created_at": "2026-12-12T10:00:00.000000+00:00",
+      "started_at": "2026-12-12T10:00:01.000000+00:00",
+      "finished_at": null,
+      "updated_at": "2026-12-12T10:01:00.000000+00:00",
+      "error": null
+    }
+  ],
+  "count": 1
+}

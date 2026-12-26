@@ -1,0 +1,340 @@
+# The program's own Semgrep rules (ADR 0014 §4, step 5b).
+#
+# These rules are written for this program and are not copied from the Semgrep registry: the registry's rules carry
+# their own licence. Every rule is deliberately conservative - a false positive costs the user's trust - so each one
+# matches a dangerous call whose dangerous argument is not a string literal, and the exposure rules only match a plain
+# identifier whose name says it holds a credential.
+#
+# `metadata.agimaestro_check` is what turns a hit into a finding of a catalog check: `SEC-INJECTION` or
+# `SEC-EXPOSURE`. A hit whose rule carries no valid check is dropped by the runner.
+rules:
+  # --- SEC-INJECTION, Python -------------------------------------------------------------------------------------
+
+  - id: agimaestro.python-subprocess-shell-true
+    languages: [python]
+    message: >-
+      A subprocess call runs through the shell. A command built from input reaches /bin/sh, where a metacharacter
+      becomes a second command. Pass an argument list and leave shell=False.
+    severity: ERROR
+    metadata:
+      agimaestro_check: SEC-INJECTION
+      cwe: "CWE-78: OS Command Injection"
+    patterns:
+      - pattern: 'subprocess.$FUNC(..., shell=True, ...)'
+      - pattern-not: 'subprocess.$FUNC("...", shell=True, ...)'
+
+  - id: agimaestro.python-os-system
+    languages: [python]
+    message: >-
+      os.system runs its argument through the shell. A command built from input reaches /bin/sh, where a
+      metacharacter becomes a second command. Use subprocess with an argument list.
+    severity: ERROR
+    metadata:
+      agimaestro_check: SEC-INJECTION
+      cwe: "CWE-78: OS Command Injection"
+    patterns:
+      - pattern: 'os.system(...)'
+      - pattern-not: 'os.system("...")'
+
+  - id: agimaestro.python-os-popen
+    languages: [python]
+    message: >-
+      os.popen runs its argument through the shell. A command built from input reaches /bin/sh, where a metacharacter
+      becomes a second command. Use subprocess with an argument list.
+    severity: ERROR
+    metadata:
+      agimaestro_check: SEC-INJECTION
+      cwe: "CWE-78: OS Command Injection"
+    patterns:
+      - pattern: 'os.popen(...)'
+      - pattern-not: 'os.popen("...")'
+
+  - id: agimaestro.python-eval
+    languages: [python]
+    message: >-
+      eval runs a string as Python code. A value that reaches it from a request, a file or a message is arbitrary
+      code execution. Parse the data with a format-specific parser instead.
+    severity: ERROR
+    metadata:
+      agimaestro_check: SEC-INJECTION
+      cwe: "CWE-95: Code Injection"
+    patterns:
+      - pattern: 'eval(...)'
+      - pattern-not: 'eval("...")'
+
+  - id: agimaestro.python-exec
+    languages: [python]
+    message: >-
+      exec runs a string as Python code. A value that reaches it from a request, a file or a message is arbitrary
+      code execution. Parse the data with a format-specific parser instead.
+    severity: ERROR
+    metadata:
+      agimaestro_check: SEC-INJECTION
+      cwe: "CWE-95: Code Injection"
+    patterns:
+      - pattern: 'exec(...)'
+      - pattern-not: 'exec("...")'
+
+  - id: agimaestro.python-pickle-loads
+    languages: [python]
+    message: >-
+      pickle.loads rebuilds objects from untrusted bytes, and a pickle can call any callable on the way. Use JSON or
+      another data-only format for anything that crosses a trust boundary.
+    severity: ERROR
+    metadata:
+      agimaestro_check: SEC-INJECTION
+      cwe: "CWE-502: Deserialization of Untrusted Data"
+    patterns:
+      - pattern: 'pickle.loads(...)'
+      - pattern-not: 'pickle.loads(b"...")'
+
+  - id: agimaestro.python-pickle-load
+    languages: [python]
+    message: >-
+      pickle.load rebuilds objects from untrusted bytes, and a pickle can call any callable on the way. Use JSON or
+      another data-only format for anything that crosses a trust boundary.
+    severity: ERROR
+    metadata:
+      agimaestro_check: SEC-INJECTION
+      cwe: "CWE-502: Deserialization of Untrusted Data"
+    patterns:
+      - pattern: 'pickle.load(...)'
+      - pattern-not: 'pickle.load("...")'
+
+  - id: agimaestro.python-yaml-load-unsafe
+    languages: [python]
+    message: >-
+      yaml.load without SafeLoader builds arbitrary Python objects from the document. Use yaml.safe_load, or pass
+      Loader=yaml.SafeLoader.
+    severity: ERROR
+    metadata:
+      agimaestro_check: SEC-INJECTION
+      cwe: "CWE-502: Deserialization of Untrusted Data"
+    patterns:
+      - pattern: 'yaml.load(...)'
+      - pattern-not: 'yaml.load(..., Loader=yaml.SafeLoader, ...)'
+      - pattern-not: 'yaml.load(..., Loader=yaml.CSafeLoader, ...)'
+
+  - id: agimaestro.python-sql-execute-formatted
+    languages: [python]
+    message: >-
+      A SQL statement is built by interpolation and then executed. A value that reaches the statement changes its
+      meaning. Pass the values as the driver's parameters instead.
+    severity: ERROR
+    metadata:
+      agimaestro_check: SEC-INJECTION
+      cwe: "CWE-89: SQL Injection"
+    patterns:
+      - pattern-either:
+          - pattern: '$CURSOR.execute(f"...", ...)'
+          - pattern: '$CURSOR.execute("..." % ..., ...)'
+          - pattern: '$CURSOR.execute("..." + ..., ...)'
+          - pattern: '$CURSOR.execute("...".format(...), ...)'
+
+  - id: agimaestro.python-jinja2-autoescape-false
+    languages: [python]
+    message: >-
+      A Jinja2 environment is built with autoescape off, so a template renders a value as markup. A value that
+      reaches the template becomes script in the page. Leave autoescape on, or escape the value explicitly.
+    severity: ERROR
+    metadata:
+      agimaestro_check: SEC-INJECTION
+      cwe: "CWE-79: Cross-site Scripting"
+    patterns:
+      - pattern: 'jinja2.Environment(..., autoescape=False, ...)'
+
+  - id: agimaestro.python-tarfile-extractall-no-filter
+    languages: [python]
+    message: >-
+      extractall without filter= writes the archive's member paths as they are, so a member named ../x escapes the
+      target directory. Pass filter="data" (Python 3.12 and later).
+    severity: ERROR
+    metadata:
+      agimaestro_check: SEC-INJECTION
+      cwe: "CWE-22: Path Traversal"
+    patterns:
+      - pattern: '$TAR.extractall(...)'
+      - pattern-not: '$TAR.extractall(..., filter=..., ...)'
+      - pattern-either:
+          - pattern-inside: |
+              $TAR = tarfile.open(...)
+              ...
+          - pattern-inside: |
+              with tarfile.open(...) as $TAR:
+                  ...
+
+  - id: agimaestro.python-requests-verify-false
+    languages: [python]
+    message: >-
+      The request disables certificate verification, so anyone on the path can answer for the server. Remove
+      verify=False and fix the certificate chain instead.
+    severity: ERROR
+    metadata:
+      agimaestro_check: SEC-INJECTION
+      cwe: "CWE-295: Improper Certificate Validation"
+    patterns:
+      - pattern: 'requests.$METHOD(..., verify=False, ...)'
+
+  # --- SEC-INJECTION, JavaScript and TypeScript ------------------------------------------------------------------
+
+  - id: agimaestro.javascript-child-process-exec
+    languages: [javascript, typescript]
+    message: >-
+      child_process.exec runs its command through the shell. A command built from input reaches /bin/sh, where a
+      metacharacter becomes a second command. Use execFile or spawn with an argument list.
+    severity: ERROR
+    metadata:
+      agimaestro_check: SEC-INJECTION
+      cwe: "CWE-78: OS Command Injection"
+    patterns:
+      - pattern-either:
+          - pattern: 'child_process.exec(...)'
+          - pattern: 'child_process.execSync(...)'
+          - pattern: 'require("child_process").exec(...)'
+          - pattern: 'require("child_process").execSync(...)'
+      - pattern-not: 'child_process.exec("...", ...)'
+      - pattern-not: 'child_process.execSync("...", ...)'
+      - pattern-not: 'require("child_process").exec("...", ...)'
+      - pattern-not: 'require("child_process").execSync("...", ...)'
+
+  - id: agimaestro.javascript-eval
+    languages: [javascript, typescript]
+    message: >-
+      eval and the Function constructor run a string as code. A value that reaches them from a request, a message or
+      storage is arbitrary code execution. Parse the data instead.
+    severity: ERROR
+    metadata:
+      agimaestro_check: SEC-INJECTION
+      cwe: "CWE-95: Code Injection"
+    patterns:
+      - pattern-either:
+          - pattern: 'eval(...)'
+          - pattern: 'new Function(...)'
+      - pattern-not: 'eval("...")'
+      - pattern-not: 'new Function("...")'
+
+  - id: agimaestro.javascript-innerhtml-assignment
+    languages: [javascript, typescript]
+    message: >-
+      A value is assigned to innerHTML or outerHTML, so the browser parses it as markup. A value that reaches the
+      assignment becomes script in the page. Use textContent, or sanitize the value first.
+    severity: ERROR
+    metadata:
+      agimaestro_check: SEC-INJECTION
+      cwe: "CWE-79: Cross-site Scripting"
+    patterns:
+      - pattern-either:
+          - pattern: '$ELEMENT.innerHTML = $VALUE'
+          - pattern: '$ELEMENT.outerHTML = $VALUE'
+      - pattern-not: '$ELEMENT.innerHTML = "..."'
+      - pattern-not: '$ELEMENT.outerHTML = "..."'
+
+  - id: agimaestro.javascript-document-write
+    languages: [javascript, typescript]
+    message: >-
+      document.write parses its argument as markup. A value that reaches it becomes script in the page. Build the
+      node with the DOM API instead.
+    severity: ERROR
+    metadata:
+      agimaestro_check: SEC-INJECTION
+      cwe: "CWE-79: Cross-site Scripting"
+    patterns:
+      - pattern: 'document.write(...)'
+      - pattern-not: 'document.write("...")'
+
+  - id: agimaestro.javascript-sql-template-literal
+    languages: [javascript, typescript]
+    message: >-
+      A SQL statement is built as a template literal and passed to the client. A value that reaches the statement
+      changes its meaning. Pass the values as the client's parameters instead.
+    severity: ERROR
+    metadata:
+      agimaestro_check: SEC-INJECTION
+      cwe: "CWE-89: SQL Injection"
+    patterns:
+      - pattern-either:
+          - pattern: '$CLIENT.query(`...${$VALUE}...`, ...)'
+          - pattern: '$CLIENT.execute(`...${$VALUE}...`, ...)'
+
+  # --- SEC-EXPOSURE, Python --------------------------------------------------------------------------------------
+
+  - id: agimaestro.python-logging-secret-identifier
+    languages: [python]
+    message: >-
+      A log call names a value that holds a credential. A log line is copied to files, shipped to a collector and
+      read by people who should not have the credential. Log an identifier or a redacted form instead.
+    severity: WARNING
+    metadata:
+      agimaestro_check: SEC-EXPOSURE
+      cwe: "CWE-532: Insertion of Sensitive Information into Log File"
+    patterns:
+      - pattern-either:
+          - pattern: 'logging.$LEVEL(..., $SECRET, ...)'
+          - pattern: '$LOGGER.$LEVEL(..., $SECRET, ...)'
+      - metavariable-regex:
+          metavariable: $LEVEL
+          regex: '^(debug|info|warning|warn|error|exception|critical|fatal|log)$'
+      - metavariable-regex:
+          metavariable: $LOGGER
+          regex: '(?i)^(.*\.)?(log|logger|logging)$'
+      - metavariable-regex:
+          metavariable: $SECRET
+          regex: '(?i)^(.*\.)?[a-z0-9_]*(password|passwd|secret|token|api_?key)[a-z0-9_]*$'
+
+  - id: agimaestro.python-print-secret-identifier
+    languages: [python]
+    message: >-
+      print names a value that holds a credential. Standard output ends up in a terminal, a CI log or a container
+      log, where people who should not have the credential read it. Print an identifier or a redacted form instead.
+    severity: WARNING
+    metadata:
+      agimaestro_check: SEC-EXPOSURE
+      cwe: "CWE-532: Insertion of Sensitive Information into Log File"
+    patterns:
+      - pattern-either:
+          - pattern: 'print($SECRET)'
+          - pattern: 'print(..., $SECRET, ...)'
+      - metavariable-regex:
+          metavariable: $SECRET
+          regex: '(?i)^(.*\.)?[a-z0-9_]*(password|passwd|secret|token|api_?key)[a-z0-9_]*$'
+
+  - id: agimaestro.python-debug-true
+    languages: [python]
+    message: >-
+      Debug mode is switched on at module level. A debug page shows the traceback, the local variables and the
+      settings, and the reloader runs the code it is given. Read the flag from the environment and default to off.
+    severity: WARNING
+    metadata:
+      agimaestro_check: SEC-EXPOSURE
+      cwe: "CWE-489: Active Debug Code"
+    patterns:
+      - pattern-either:
+          - pattern: 'DEBUG = True'
+          - pattern: '$APP.config["DEBUG"] = True'
+          - pattern: '$APP.config.update(DEBUG=True)'
+          - pattern: '$APP.debug = True'
+      - pattern-not-inside: |
+          def $FUNC(...):
+              ...
+      - pattern-not-inside: |
+          class $CLASS(...):
+              ...
+
+  # --- SEC-EXPOSURE, JavaScript and TypeScript -------------------------------------------------------------------
+
+  - id: agimaestro.javascript-console-log-secret-identifier
+    languages: [javascript, typescript]
+    message: >-
+      console.log names a value that holds a credential. A console line ends up in a browser console, a CI log or a
+      log collector, where people who should not have the credential read it. Log an identifier instead.
+    severity: WARNING
+    metadata:
+      agimaestro_check: SEC-EXPOSURE
+      cwe: "CWE-532: Insertion of Sensitive Information into Log File"
+    patterns:
+      - pattern-either:
+          - pattern: 'console.log($SECRET)'
+          - pattern: 'console.log(..., $SECRET, ...)'
+      - metavariable-regex:
+          metavariable: $SECRET
+          regex: '(?i)^(.*\.)?[a-z0-9_$]*(password|passwd|secret|token|api_?key)[a-z0-9_$]*$'

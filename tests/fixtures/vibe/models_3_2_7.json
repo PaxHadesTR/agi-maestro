@@ -1,0 +1,67 @@
+{
+  "deepseek-v4-1-flash-1017": {
+    "name": "deepseek-v4-1-flash-1017",
+    "provider": "mistral",
+    "alias": "deepseek-v4-1-flash-1017",
+    "display_name": "DeepSeek V4.1 Flash 1017 (Mistral Hosted)",
+    "temperature": 0.2,
+    "input_price": 0.3,
+    "output_price": 1.2,
+    "thinking": "high",
+    "thinking_levels": ["off", "low", "medium", "high", "max"],
+    "supports_images": true,
+    "max_context_length": 1000000
+  },
+  "mistral-5-0-flash": {
+    "name": "mistral-5-0-flash",
+    "provider": "mistral",
+    "alias": "mistral-5-0-flash",
+    "display_name": "Mistral 5.0 Flash",
+    "temperature": 1.0,
+    "input_price": 0.5,
+    "output_price": 1.5,
+    "thinking": "high",
+    "thinking_levels": ["off", "high"],
+    "supports_images": false,
+    "max_context_length": 262144
+  },
+  "mistral-5-0-nano": {
+    "name": "mistral-5-0-nano",
+    "provider": "mistral",
+    "alias": "mistral-5-0-nano",
+    "display_name": "Mistral 5.0 Nano",
+    "temperature": 1.0,
+    "input_price": 0.1,
+    "output_price": 0.3,
+    "thinking": "off",
+    "thinking_levels": ["off"],
+    "supports_images": false,
+    "max_context_length": 262144
+  },
+  "mistral-large-4-0": {
+    "name": "mistral-large-4-0",
+    "provider": "mistral",
+    "alias": "mistral-large-4-0",
+    "display_name": "Mistral Large 4",
+    "temperature": 1.0,
+    "input_price": 2.0,
+    "output_price": 6.0,
+    "thinking": "high",
+    "thinking_levels": ["low", "medium", "high"],
+    "supports_images": true,
+    "max_context_length": 400000
+  },
+  "zai-glm-5-3": {
+    "name": "zai-glm-5-3",
+    "provider": "mistral",
+    "alias": "zai-glm-5-3",
+    "display_name": "GLM-5.3 (Mistral Hosted)",
+    "temperature": 1.0,
+    "input_price": 1.4,
+    "output_price": 4.4,
+    "thinking": "high",
+    "thinking_levels": ["low", "high", "max"],
+    "supports_images": false,
+    "max_context_length": 202752
+  }
+}

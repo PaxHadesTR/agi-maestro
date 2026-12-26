@@ -1,0 +1,77 @@
+{
+  "generated_at": "2026-12-12 10:00:00",
+  "project_key": "alpha",
+  "count": 2,
+  "images_checked": false,
+  "contexts": [
+    {
+      "project_key": "alpha",
+      "state": "ready",
+      "reasons": [],
+      "mode": "image",
+      "spec": {
+        "mode": "image",
+        "port": 8000,
+        "environment": {
+          "APP_ENV": "sandbox"
+        },
+        "readiness": {
+          "path": "/health",
+          "interval_seconds": 2,
+          "timeout_seconds": 5,
+          "start_timeout_seconds": 120
+        },
+        "caps": {
+          "cpus": 4.0,
+          "memory_mb": 4096
+        },
+        "image": "python:3.12-slim",
+        "argv": ["python", "-m", "http.server", "8000"]
+      },
+      "compose_path": null,
+      "compose_sha256": null,
+      "image_ids": {
+        "python:3.12-slim": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+      },
+      "approved_by": "owner",
+      "approved_at": "2026-12-10 12:00:00",
+      "updated_at": "2026-12-10 12:00:00"
+    },
+    {
+      "project_key": "beta",
+      "state": "stale",
+      "reasons": [
+        "context approval stale; run agimaestro context set --project beta: the compose file compose.yml changed"
+      ],
+      "mode": "compose",
+      "spec": {
+        "mode": "compose",
+        "port": 3000,
+        "environment": {},
+        "readiness": {
+          "path": "/",
+          "interval_seconds": 2,
+          "timeout_seconds": 5,
+          "start_timeout_seconds": 120
+        },
+        "caps": {
+          "cpus": 4.0,
+          "memory_mb": 4096
+        },
+        "compose": {
+          "path": "compose.yml",
+          "service": "web",
+          "sha256": "deadbeef"
+        }
+      },
+      "compose_path": "compose.yml",
+      "compose_sha256": "deadbeef",
+      "image_ids": {
+        "node:22-slim": "sha256:fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210"
+      },
+      "approved_by": "owner",
+      "approved_at": "2026-12-09 09:00:00",
+      "updated_at": "2026-12-09 09:00:00"
+    }
+  ]
+}

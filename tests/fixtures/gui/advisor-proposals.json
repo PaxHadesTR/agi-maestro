@@ -1,0 +1,72 @@
+{
+  "proposals": [
+    {
+      "proposal_id": "PROP-20261212T100500Z-1a2b3c4d",
+      "created_at": "2026-12-12T10:05:00+00:00",
+      "expires_at": "2026-12-13T10:05:00+00:00",
+      "family": "findings.decide",
+      "payload": {
+        "run_id": "RUN-20261212T090000Z",
+        "decisions": [
+          {
+            "finding_id": "F-20261212-001",
+            "decision": "APPLY"
+          }
+        ]
+      },
+      "rationale": "Confirmed SQL injection in `src/app.py:42` with E2 evidence; applying this finding schedules a verified fix.",
+      "status": "pending",
+      "stale": false,
+      "preview": {
+        "family": "findings.decide",
+        "class": "critical",
+        "critical": true,
+        "title": "Apply 1 finding",
+        "items": [
+          {
+            "kind": "finding",
+            "id": "F-20261212-001",
+            "label": "Unchecked query parameter reaches SQL string",
+            "detail": "src/app.py:42 · HIGH",
+            "before": "OPEN",
+            "after": "APPLY"
+          }
+        ],
+        "warnings": [],
+        "preview_token": "tok_20261212T100500Z_0123456789abcdef",
+        "expires_at": "2026-12-12T10:15:00+00:00"
+      }
+    },
+    {
+      "proposal_id": "PROP-20261212T095000Z-5e6f7a8b",
+      "created_at": "2026-12-12T09:50:00+00:00",
+      "expires_at": "2026-12-13T09:50:00+00:00",
+      "family": "learning.undo",
+      "payload": {
+        "rule_id": "LRULE-20261201T100000Z-1a2b3c4d"
+      },
+      "rationale": "Undo auto-suppression rule for `STYLE-LOGGING` in `src/worker.py`.",
+      "status": "pending",
+      "stale": true,
+      "preview": {
+        "family": "learning.undo",
+        "class": "routine",
+        "critical": false,
+        "title": "Undo learning rule",
+        "items": [
+          {
+            "kind": "learning_rule",
+            "id": "LRULE-20261201T100000Z-1a2b3c4d",
+            "label": "STYLE-LOGGING · src/worker.py",
+            "detail": "3 dismissals / 3 runs · 2 suppressed",
+            "before": "ACTIVE",
+            "after": "UNDONE"
+          }
+        ],
+        "warnings": [],
+        "preview_token": "tok_20261212T095000Z_fedcba9876543210",
+        "expires_at": "2026-12-12T10:00:00+00:00"
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "snapshot": {
+    "taken_at": "2026-12-12T08:00:00+00:00",
+    "host": {
+      "os": "Windows",
+      "cpu_count": 16,
+      "memory_bytes": 34359738368,
+      "gpus": [],
+      "data_dir": "/data",
+      "data_dir_redirected_to": null
+    },
+    "backends": [
+      {
+        "backend": "codex",
+        "installed": true,
+        "executable": "/usr/bin/codex",
+        "version": "1.2.0",
+        "logged_in": true,
+        "plan": "pro",
+        "features": ["json"],
+        "notes": ["ready"],
+        "capabilities": {},
+        "last_checked_at": "2026-12-15T11:00:00+00:00",
+        "updated_from": "1.1.0"
+      }
+    ],
+    "models": [
+      {
+        "ref": "codex:gpt-5",
+        "backend": "codex",
+        "provider_model_id": "gpt-5",
+        "family": "openai",
+        "line": "gpt-5",
+        "effort": "high",
+        "context_tokens": 200000,
+        "price_usd_per_mtok_in": 2.5,
+        "price_usd_per_mtok_out": 10.0,
+        "quota_pool": "Codex"
+      }
+    ],
+    "quota": [
+      {
+        "backend": "codex",
+        "pool": "Codex",
+        "window": "5h",
+        "percent_left": 78.0,
+        "resets_at": "2026-12-12T13:00:00+00:00",
+        "source": "codex"
+      }
+    ],
+    "eligibility": [
+      {
+        "ref": "codex:gpt-5",
+        "state": "ELIGIBLE",
+        "reason": null,
+        "detail": ""
+      }
+    ]
+  },
+  "advisor": {
+    "backend": "codex",
+    "model": "codex:gpt-5",
+    "candidate": true,
+    "reason": null,
+    "quota": [
+      {
+        "pool": "Codex",
+        "percent_left": 78.0,
+        "resets_at": "2026-12-12T13:00:00+00:00",
+        "source": "codex"
+      }
+    ],
+    "snapshot_taken_at": "2026-12-12T08:00:00+00:00"
+  },
+  "hint": null
+}

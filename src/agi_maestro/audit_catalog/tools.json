@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "tools": [
+    {
+      "name": "gitleaks",
+      "version": "8.30.1",
+      "image": "ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f",
+      "binary": "gitleaks",
+      "serves": ["SEC-SECRETS"],
+      "applies_to": "always",
+      "timeout_seconds": 180,
+      "ok_exit_codes": [0]
+    },
+    {
+      "name": "ruff",
+      "version": "0.17.6",
+      "image": "ghcr.io/astral-sh/ruff:0.17.6@sha256:2671e9bf3e50c24a88e731f209f9bf01c0360da6857ae36bca680b222efc3528",
+      "binary": "ruff",
+      "serves": ["BUG-STATIC"],
+      "applies_to": "python",
+      "timeout_seconds": 180,
+      "ok_exit_codes": [0]
+    },
+    {
+      "name": "zizmor",
+      "version": "1.33.1",
+      "image": "ghcr.io/zizmorcore/zizmor:1.33.1@sha256:ecd3ffe6158de1322e05a044ed43749bee12b1dccb7e1a7859bc6ac4b2a1c516",
+      "binary": "zizmor",
+      "serves": ["INFRA-CI-SECURITY"],
+      "applies_to": "github-workflows",
+      "timeout_seconds": 180,
+      "ok_exit_codes": [0, 10, 11, 12, 13, 14]
+    },
+    {
+      "name": "actionlint",
+      "version": "1.7.12",
+      "image": "rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667",
+      "binary": "actionlint",
+      "serves": ["INFRA-CI-SECURITY"],
+      "applies_to": "github-workflows",
+      "timeout_seconds": 180,
+      "ok_exit_codes": [0, 1]
+    },
+    {
+      "name": "osv-scanner",
+      "version": "2.7.1",
+      "image": "ghcr.io/google/osv-scanner:v2.7.1@sha256:a70ffffc2bfd33482953e5d6b64c6fcdb30239717a07b0f0d3ab2859ce3e4cde",
+      "binary": "osv-scanner",
+      "serves": ["SEC-DEPS"],
+      "applies_to": "lockfiles",
+      "timeout_seconds": 180,
+      "ok_exit_codes": [0, 1, 128]
+    },
+    {
+      "name": "semgrep",
+      "version": "1.187.0",
+      "image": "semgrep/semgrep:1.187.0@sha256:0c8dfa7aa1ca8c50233ec9110e8cd88d139dedd603d56507493f74c6f4b3e062",
+      "binary": "semgrep",
+      "serves": ["SEC-INJECTION", "SEC-EXPOSURE"],
+      "applies_to": "python-or-js",
+      "timeout_seconds": 180,
+      "ok_exit_codes": [0]
+    },
+    {
+      "name": "http-probe",
+      "version": "8.23.0",
+      "image": "curlimages/curl:8.23.0@sha256:3fb7e13e5d179a845c97d78204f3f1064d1907037f26a3ebf91710571151fd93",
+      "binary": "curl",
+      "serves": [],
+      "applies_to": "always",
+      "timeout_seconds": 60,
+      "ok_exit_codes": [0],
+      "optional": true,
+      "container_only": true,
+      "approx_size_mb": 11,
+      "source_url": "https://hub.docker.com/r/curlimages/curl",
+      "assets": []
+    },
+    {
+      "name": "playwright",
+      "version": "1.65.3",
+      "image": "mcr.microsoft.com/playwright/python:v1.65.3-noble@sha256:480ed4660a817474a498c4d4f8cd58871a6d4354e57aa048d8ed53c3f2cc17f6",
+      "binary": "python",
+      "serves": [],
+      "applies_to": "always",
+      "timeout_seconds": 900,
+      "ok_exit_codes": [0],
+      "optional": true,
+      "container_only": true,
+      "approx_size_mb": 1050,
+      "source_url": "https://mcr.microsoft.com/en-us/artifact/mar/playwright/python",
+      "assets": [
+        {
+          "name": "axe-core",
+          "version": "4.14.1",
+          "kind": "file",
+          "url": "https://registry.npmjs.org/axe-core/-/axe-core-4.14.1.tgz",
+          "sha256": "e6b0ce02b84d892e2e33e403485e7f3d6c29e2be6df65daf44d89ba564139745",
+          "size": 708405,
+          "member": "package/axe.min.js",
+          "member_sha256": "29348999450cdf2849a8e70b7912fc2da85a849da39c0d0d5394f51d4a9ed95c"
+        },
+        {
+          "name": "playwright",
+          "version": "1.65.3",
+          "kind": "wheel",
+          "platform": "linux/amd64",
+          "url": "https://files.pythonhosted.org/packages/83/c3/a8f0cdfb74f3f003cef75d542043a051927ba13d9d32d1d4852601bff53e/playwright-1.65.3-py3-none-manylinux1_x86_64.whl",
+          "sha256": "e1615b0858acfc20ca2b81bfdb74a0792a5e614889f296300d222446a55a77bf",
+          "size": 54398060
+        },
+        {
+          "name": "playwright",
+          "version": "1.65.3",
+          "kind": "wheel",
+          "platform": "linux/arm64",
+          "url": "https://files.pythonhosted.org/packages/68/82/66829d7dd832368e02dba6345b3ee0efe5f8e1d00a9d74056dc256455fec/playwright-1.65.3-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "sha256": "ab3661382c10e654ac9fb5623958d8d349d1971e078ee9ac58fe78f19395413f",
+          "size": 53620824
+        },
+        {
+          "name": "greenlet",
+          "version": "3.5.6",
+          "kind": "wheel",
+          "platform": "linux/amd64",
+          "url": "https://files.pythonhosted.org/packages/66/6a/1594f3869c57c149abdb380492529e04d4c0229b5e4d79572c5bd0aaa673/greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "975736b002ed080d124cf81a79cb7e05cb26d6b3f5c7a7b651c0fcce70353aa1",
+          "size": 621404
+        },
+        {
+          "name": "greenlet",
+          "version": "3.5.6",
+          "kind": "wheel",
+          "platform": "linux/arm64",
+          "url": "https://files.pythonhosted.org/packages/27/89/366d2af5061eeefa5012f510d95a99c8620dcc457609838db4d538820318/greenlet-3.5.6-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl",
+          "sha256": "e85880b538e59a59f55117b81f208a6660ad5ac328aad9305f812d9b8bc67a0f",
+          "size": 611700
+        }
+      ]
+    }
+  ]
+}

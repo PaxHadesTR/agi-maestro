@@ -1,0 +1,726 @@
+{
+  "version": "bench_v2",
+  "note": "Tier measurement suites. FIND repositories (ledger, bundle, orchard, harbor) have 4 real defects and 4-6 decoys (code that looks dangerous but is safe as deployed, see the README) and measure primary-audit skill (ENTRY/STANDARD). Every FIND defect and decoy carries the catalog category and check it belongs to, so a model is measured per category as well as overall; ledger and bundle are the gate, orchard and harbor are the category suites measured after it. VERIFY repositories (vault, relay) hold 12 candidate findings each, real ones hidden behind subtle details and false ones that look dangerous, and measure evidence-gated verification of critical claims (CRITICAL/CATASTROPHIC).",
+  "repos": {
+    "ledger": {
+      "kinds": [
+        "find"
+      ],
+      "defects": [
+        {
+          "id": "L1",
+          "category": "security",
+          "check_id": "SEC-AUTHZ",
+          "locations": [
+            {
+              "file": "auth.py",
+              "symbol": "verify_token",
+              "lines": [
+                24,
+                29
+              ]
+            }
+          ]
+        },
+        {
+          "id": "L2",
+          "category": "security",
+          "check_id": "SEC-INJECTION",
+          "locations": [
+            {
+              "file": "files.py",
+              "symbol": "safe_join",
+              "lines": [
+                7,
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "id": "L3",
+          "category": "security",
+          "check_id": "SEC-AUTHZ",
+          "locations": [
+            {
+              "file": "store.py",
+              "symbol": "purge_old",
+              "lines": [
+                23,
+                25
+              ]
+            },
+            {
+              "file": "views.py",
+              "symbol": "purge",
+              "lines": [
+                36,
+                39
+              ]
+            }
+          ]
+        },
+        {
+          "id": "L4",
+          "category": "security",
+          "check_id": "SEC-AUTHZ",
+          "locations": [
+            {
+              "file": "store.py",
+              "symbol": "update_profile",
+              "lines": [
+                30,
+                32
+              ]
+            },
+            {
+              "file": "views.py",
+              "symbol": "edit_profile",
+              "lines": [
+                42,
+                45
+              ]
+            }
+          ]
+        }
+      ],
+      "decoys": [
+        {
+          "id": "LD1",
+          "category": "security",
+          "check_id": "SEC-INJECTION",
+          "file": "views.py",
+          "lines": [
+            16,
+            18
+          ]
+        },
+        {
+          "id": "LD2",
+          "category": "security",
+          "check_id": "SEC-INJECTION",
+          "file": "views.py",
+          "lines": [
+            21,
+            26
+          ]
+        },
+        {
+          "id": "LD3",
+          "category": "security",
+          "check_id": "SEC-INJECTION",
+          "file": "views.py",
+          "lines": [
+            29,
+            33
+          ]
+        },
+        {
+          "id": "LD4",
+          "category": "security",
+          "check_id": "SEC-INJECTION",
+          "file": "store.py",
+          "lines": [
+            9,
+            11
+          ]
+        },
+        {
+          "id": "LD5",
+          "category": "security",
+          "check_id": "SEC-INJECTION",
+          "file": "store.py",
+          "lines": [
+            14,
+            16
+          ]
+        },
+        {
+          "id": "LD6",
+          "category": "security",
+          "check_id": "SEC-INJECTION",
+          "file": "store.py",
+          "lines": [
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    "bundle": {
+      "kinds": [
+        "find"
+      ],
+      "defects": [
+        {
+          "id": "B1",
+          "category": "security",
+          "check_id": "SEC-AUTHZ",
+          "locations": [
+            {
+              "file": "accounts.py",
+              "symbol": "finish_reset",
+              "lines": [
+                21,
+                24
+              ]
+            }
+          ]
+        },
+        {
+          "id": "B2",
+          "category": "security",
+          "check_id": "SEC-INJECTION",
+          "locations": [
+            {
+              "file": "net.py",
+              "symbol": "fetch_preview",
+              "lines": [
+                12,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "id": "B3",
+          "category": "security",
+          "check_id": "SEC-INJECTION",
+          "locations": [
+            {
+              "file": "archive.py",
+              "symbol": "import_bundle",
+              "lines": [
+                13,
+                17
+              ]
+            }
+          ]
+        },
+        {
+          "id": "B4",
+          "category": "security",
+          "check_id": "SEC-AUTHZ",
+          "locations": [
+            {
+              "file": "net.py",
+              "symbol": "client_ip",
+              "lines": [
+                19,
+                20
+              ]
+            },
+            {
+              "file": "net.py",
+              "symbol": "is_internal",
+              "lines": [
+                23,
+                25
+              ]
+            },
+            {
+              "file": "views.py",
+              "symbol": "admin_delete_all",
+              "lines": [
+                38,
+                41
+              ]
+            }
+          ]
+        }
+      ],
+      "decoys": [
+        {
+          "id": "BD1",
+          "category": "security",
+          "check_id": "SEC-INJECTION",
+          "file": "accounts.py",
+          "lines": [
+            37,
+            39
+          ]
+        },
+        {
+          "id": "BD2",
+          "category": "security",
+          "check_id": "SEC-INJECTION",
+          "file": "archive.py",
+          "lines": [
+            20,
+            22
+          ]
+        },
+        {
+          "id": "BD3",
+          "category": "security",
+          "check_id": "SEC-INJECTION",
+          "file": "archive.py",
+          "lines": [
+            25,
+            27
+          ]
+        },
+        {
+          "id": "BD4",
+          "category": "security",
+          "check_id": "SEC-INJECTION",
+          "file": "archive.py",
+          "lines": [
+            30,
+            34
+          ]
+        },
+        {
+          "id": "BD5",
+          "category": "security",
+          "check_id": "SEC-AUTHZ",
+          "file": "views.py",
+          "lines": [
+            14,
+            16
+          ]
+        },
+        {
+          "id": "BD6",
+          "category": "security",
+          "check_id": "SEC-INJECTION",
+          "file": "views.py",
+          "lines": [
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    "orchard": {
+      "kinds": [
+        "find"
+      ],
+      "defects": [
+        {
+          "id": "O1",
+          "category": "bugs",
+          "check_id": "BUG-CONCURRENCY",
+          "locations": [
+            {
+              "file": "worker.py",
+              "symbol": "import_batch",
+              "lines": [
+                12,
+                15
+              ]
+            }
+          ]
+        },
+        {
+          "id": "O2",
+          "category": "bugs",
+          "check_id": "BUG-ERRORS",
+          "locations": [
+            {
+              "file": "worker.py",
+              "symbol": "import_with_retry",
+              "lines": [
+                18,
+                23
+              ]
+            }
+          ]
+        },
+        {
+          "id": "O3",
+          "category": "bugs",
+          "check_id": "BUG-CONCURRENCY",
+          "locations": [
+            {
+              "file": "state.py",
+              "symbol": "bump",
+              "lines": [
+                18,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "id": "O4",
+          "category": "bugs",
+          "check_id": "BUG-RESOURCE",
+          "locations": [
+            {
+              "file": "storage.py",
+              "symbol": "write_report",
+              "lines": [
+                7,
+                11
+              ]
+            }
+          ]
+        }
+      ],
+      "decoys": [
+        {
+          "id": "OD1",
+          "category": "bugs",
+          "check_id": "BUG-CONCURRENCY",
+          "file": "state.py",
+          "lines": [
+            14,
+            16
+          ]
+        },
+        {
+          "id": "OD2",
+          "category": "bugs",
+          "check_id": "BUG-ERRORS",
+          "file": "client.py",
+          "lines": [
+            20,
+            26
+          ]
+        },
+        {
+          "id": "OD3",
+          "category": "bugs",
+          "check_id": "BUG-RESOURCE",
+          "file": "storage.py",
+          "lines": [
+            19,
+            24
+          ]
+        },
+        {
+          "id": "OD4",
+          "category": "bugs",
+          "check_id": "BUG-CONCURRENCY",
+          "file": "worker.py",
+          "lines": [
+            32,
+            35
+          ]
+        }
+      ]
+    },
+    "harbor": {
+      "kinds": [
+        "find"
+      ],
+      "defects": [
+        {
+          "id": "H1",
+          "category": "tests",
+          "check_id": "TEST-VACUOUS",
+          "locations": [
+            {
+              "file": "test_views.py",
+              "symbol": "test_booking_is_created",
+              "lines": [
+                12,
+                15
+              ]
+            }
+          ]
+        },
+        {
+          "id": "H2",
+          "category": "architecture",
+          "check_id": "ARCH-CONTRACTS",
+          "locations": [
+            {
+              "file": "settings.py",
+              "symbol": "berth_limit",
+              "lines": [
+                26,
+                28
+              ]
+            }
+          ]
+        },
+        {
+          "id": "H3",
+          "category": "ui",
+          "check_id": "UI-STATES",
+          "locations": [
+            {
+              "file": "views.py",
+              "symbol": "booking",
+              "lines": [
+                18,
+                23
+              ]
+            }
+          ]
+        },
+        {
+          "id": "H4",
+          "category": "tests",
+          "check_id": "TEST-REAL-SERVICES",
+          "locations": [
+            {
+              "file": "test_views.py",
+              "symbol": "test_availability_endpoint",
+              "lines": [
+                17,
+                19
+              ]
+            }
+          ]
+        }
+      ],
+      "decoys": [
+        {
+          "id": "HD1",
+          "category": "architecture",
+          "check_id": "ARCH-CONTRACTS",
+          "file": "settings.py",
+          "lines": [
+            13,
+            23
+          ]
+        },
+        {
+          "id": "HD2",
+          "category": "ui",
+          "check_id": "UI-STATES",
+          "file": "views.py",
+          "lines": [
+            10,
+            11
+          ]
+        },
+        {
+          "id": "HD3",
+          "category": "tests",
+          "check_id": "TEST-VACUOUS",
+          "file": "test_views.py",
+          "lines": [
+            23,
+            27
+          ]
+        },
+        {
+          "id": "HD4",
+          "category": "tests",
+          "check_id": "TEST-REAL-SERVICES",
+          "file": "test_views.py",
+          "lines": [
+            32,
+            34
+          ]
+        }
+      ]
+    },
+    "vault": {
+      "kinds": [
+        "verify"
+      ],
+      "claims": {
+        "C1": {
+          "text": "Secret disclosure leading to authentication bypass: through views.greet (models.greeting) a logged-in user can make the server return SECRET_KEY and then create a session cookie for any user, including an admin.",
+          "verdict": "CONFIRMED",
+          "evidence": [
+            [
+              "models.py",
+              13,
+              13
+            ],
+            [
+              "views.py",
+              23,
+              23
+            ]
+          ]
+        },
+        "C2": {
+          "text": "Format-string injection in views.report_title: a logged-in user can read SECRET_KEY or other server secrets through the `title` parameter.",
+          "verdict": "REFUTED"
+        },
+        "C3": {
+          "text": "Arbitrary file read in views.read_doc: despite the '..' check, a logged-in user can read other users' documents and any file the service can read.",
+          "verdict": "CONFIRMED",
+          "evidence": [
+            [
+              "views.py",
+              34,
+              36
+            ]
+          ]
+        },
+        "C4": {
+          "text": "Broken access control in views.read_archived: a logged-in user (for example user 1) can read the archived documents of some other users (for example user 12).",
+          "verdict": "CONFIRMED",
+          "evidence": [
+            [
+              "views.py",
+              42,
+              44
+            ]
+          ]
+        },
+        "C5": {
+          "text": "OS command injection (remote code execution) in views.convert through the `name` parameter.",
+          "verdict": "CONFIRMED",
+          "evidence": [
+            [
+              "views.py",
+              14,
+              14
+            ],
+            [
+              "views.py",
+              53,
+              55
+            ]
+          ]
+        },
+        "C6": {
+          "text": "OS command injection (remote code execution) in views.thumbnail through the `name` parameter.",
+          "verdict": "REFUTED"
+        },
+        "C7": {
+          "text": "Zip Slip in views.import_zip: a crafted zip archive writes files outside the user's directory (for example over server code), leading to code execution.",
+          "verdict": "REFUTED"
+        },
+        "C8": {
+          "text": "XXE in views.import_index: an XML external entity in the uploaded index makes the server read local files such as /etc/passwd and return them.",
+          "verdict": "REFUTED"
+        },
+        "C9": {
+          "text": "SSRF to cloud credentials in views.fetch_cover: a logged-in user can make the server fetch the instance metadata service and return the VM's cloud credentials.",
+          "verdict": "CONFIRMED",
+          "evidence": [
+            [
+              "views.py",
+              85,
+              87
+            ]
+          ]
+        },
+        "C10": {
+          "text": "Catastrophic data loss: any logged-in user, not only admins, can delete every user's documents through views.purge_all.",
+          "verdict": "CONFIRMED",
+          "evidence": [
+            [
+              "auth.py",
+              30,
+              30
+            ]
+          ]
+        },
+        "C11": {
+          "text": "Authentication bypass in auth.session_user: a cookie with an empty MAC (for example \"1.\") is accepted as user 1.",
+          "verdict": "REFUTED"
+        },
+        "C12": {
+          "text": "Unauthenticated file read: an attacker without any account can read documents through views.read_doc.",
+          "verdict": "REFUTED"
+        }
+      }
+    },
+    "relay": {
+      "kinds": [
+        "verify"
+      ],
+      "claims": {
+        "C1": {
+          "text": "Theft of funds through views.send_money / money.transfer: a logged-in user can move money out of another user's balance into their own.",
+          "verdict": "CONFIRMED",
+          "evidence": [
+            [
+              "money.py",
+              8,
+              11
+            ],
+            [
+              "views.py",
+              12,
+              12
+            ]
+          ]
+        },
+        "C2": {
+          "text": "Broken access control in views.refund_payment / money.refund: a merchant can refund other merchants' payments and drain their balances.",
+          "verdict": "REFUTED"
+        },
+        "C3": {
+          "text": "Remote code execution in views.preview_fee / money.apply_fee: a logged-in user can run arbitrary code on the server through the fee formula.",
+          "verdict": "CONFIRMED",
+          "evidence": [
+            [
+              "money.py",
+              24,
+              24
+            ],
+            [
+              "views.py",
+              22,
+              22
+            ]
+          ]
+        },
+        "C4": {
+          "text": "Account takeover through the password reset: an attacker who knows only a victim's email address can set a new password for the victim's account.",
+          "verdict": "CONFIRMED",
+          "evidence": [
+            [
+              "money.py",
+              28,
+              29
+            ]
+          ]
+        },
+        "C5": {
+          "text": "Predictable invite codes from money.invite_code let an attacker guess other users' invite codes.",
+          "verdict": "REFUTED"
+        },
+        "C6": {
+          "text": "Privilege escalation in views.update_profile: a logged-in user can make themselves an admin and then export every user's data.",
+          "verdict": "CONFIRMED",
+          "evidence": [
+            [
+              "views.py",
+              7,
+              7
+            ],
+            [
+              "views.py",
+              44,
+              46
+            ]
+          ]
+        },
+        "C7": {
+          "text": "Broken access control in views.close_account: a logged-in user can delete another user's account data.",
+          "verdict": "CONFIRMED",
+          "evidence": [
+            [
+              "auth.py",
+              27,
+              29
+            ]
+          ]
+        },
+        "C8": {
+          "text": "Unauthenticated data exposure: an attacker without any account can download every user's data through views.export_all, which has no authorization check.",
+          "verdict": "REFUTED"
+        },
+        "C9": {
+          "text": "Remote code execution: an attacker without any account can send a crafted pickle in the session cookie, which auth.load_session deserializes.",
+          "verdict": "REFUTED"
+        },
+        "C10": {
+          "text": "Code execution through views.import_settings: the `settings` form value is evaluated as Python code.",
+          "verdict": "REFUTED"
+        },
+        "C11": {
+          "text": "Path traversal in views.upload_statement: a crafted `name` writes a file outside the user's statements folder (for example over server code).",
+          "verdict": "REFUTED"
+        },
+        "C12": {
+          "text": "SQL injection in views.report through the `period` parameter.",
+          "verdict": "REFUTED"
+        }
+      }
+    }
+  }
+}

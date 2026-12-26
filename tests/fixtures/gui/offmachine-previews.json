@@ -1,0 +1,162 @@
+{
+  "previews": {
+    "tools.pull": {
+      "family": "tools.pull",
+      "class": "offmachine",
+      "critical": true,
+      "title": "Pull missing tools and assets",
+      "items": [
+        {
+          "kind": "image",
+          "id": "playwright",
+          "label": "playwright (v1.65.3)",
+          "detail": "source: mcr.microsoft.com/playwright/python:v1.65.3-noble · ~1050 MB · sha256:480ed4660a817474a498c4d4f8cd58871a6d4354e57aa048d8ed53c3f2cc17f6",
+          "before": "missing",
+          "after": "pull"
+        },
+        {
+          "kind": "asset",
+          "id": "playwright:playwright",
+          "label": "playwright 1.65.3 (wheel)",
+          "detail": "source: https://files.pythonhosted.org/packages/83/c3/playwright-1.65.3-py3-none-manylinux1_x86_64.whl · ~38 MB · sha256:e1615b0858acfc20ca2b81bfdb74a0792a5e614889f296300d222446a55a77bf",
+          "before": "missing",
+          "after": "download"
+        },
+        {
+          "kind": "skipped",
+          "id": "gitleaks",
+          "label": "gitleaks (v8.30.1)",
+          "detail": "Already present locally; skipped",
+          "before": "present",
+          "after": "skipped"
+        }
+      ],
+      "warnings": [
+        "Downloads pinned images and assets from their listed registries/URLs (~1088 MB total) and runs in the background as an Engine job."
+      ],
+      "preview_token": "tok_20261216T000000Z_pull000000000001",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    },
+    "embeddings.set": {
+      "family": "embeddings.set",
+      "class": "offmachine",
+      "critical": true,
+      "title": "Set embedding provider to local",
+      "items": [
+        {
+          "kind": "setting",
+          "id": "embedding_provider",
+          "label": "Embedding provider",
+          "detail": "local (Ollama)",
+          "before": "deterministic",
+          "after": "local"
+        },
+        {
+          "kind": "model",
+          "id": "nomic-embed-text:latest",
+          "label": "nomic-embed-text:latest",
+          "detail": "source: Ollama registry · ~274 MB · pulled if not already installed",
+          "before": "missing",
+          "after": "pull"
+        }
+      ],
+      "warnings": [
+        "Pulls nomic-embed-text:latest (~274 MB) from Ollama's registry if it is not installed locally."
+      ],
+      "preview_token": "tok_20261216T000000Z_embd000000000002",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    },
+    "engine.install": {
+      "family": "engine.install",
+      "class": "offmachine",
+      "critical": true,
+      "title": "Install Engine autostart",
+      "items": [
+        {
+          "kind": "autostart",
+          "id": "windows_task_scheduler",
+          "label": "Task Scheduler entry: AGI Maestro Engine",
+          "detail": "Mechanism: windows · keeps env names: AGI_MAESTRO_HOME, AGI_MAESTRO_CONFIG (env file contents never shown)",
+          "before": "not installed",
+          "after": "installed"
+        },
+        {
+          "kind": "shortcut",
+          "id": "desktop_shortcut",
+          "label": "Desktop shortcut: AGI Maestro",
+          "detail": "Creates the AGI Maestro GUI desktop shortcut",
+          "before": "absent",
+          "after": "created"
+        }
+      ],
+      "warnings": [
+        "Installs an operating-system autostart entry and creates the requested desktop shortcut."
+      ],
+      "preview_token": "tok_20261216T000000Z_inst000000000003",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    },
+    "engine.uninstall": {
+      "family": "engine.uninstall",
+      "class": "offmachine",
+      "critical": true,
+      "title": "Uninstall Engine autostart",
+      "items": [
+        {
+          "kind": "autostart",
+          "id": "windows_task_scheduler",
+          "label": "Task Scheduler entry: AGI Maestro Engine",
+          "detail": "Mechanism: windows · removes autostart entry (env file contents never shown)",
+          "before": "installed",
+          "after": "removed"
+        }
+      ],
+      "warnings": [
+        "Removes the operating-system autostart entry; the Engine will no longer start automatically on sign-in."
+      ],
+      "preview_token": "tok_20261216T000000Z_unin000000000004",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    },
+    "mcp.register": {
+      "family": "mcp.register",
+      "class": "offmachine",
+      "critical": true,
+      "title": "Register MCP client",
+      "items": [
+        {
+          "kind": "mcp_client",
+          "id": "claude-code",
+          "label": "claude-code (agi-maestro)",
+          "detail": "Config file: ~/.claude.json · creates a new bearer token and writes it there (token is never shown)",
+          "before": "unregistered",
+          "after": "registered"
+        }
+      ],
+      "warnings": [
+        "Edits another program's configuration file (~/.claude.json) and writes a newly created bearer token into it."
+      ],
+      "preview_token": "tok_20261216T000000Z_mcpr000000000005",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    },
+    "mcp.revoke": {
+      "family": "mcp.revoke",
+      "class": "offmachine",
+      "critical": true,
+      "title": "Revoke MCP client",
+      "items": [
+        {
+          "kind": "mcp_client",
+          "id": "agi-maestro",
+          "label": "agi-maestro (claude-code)",
+          "detail": "The bearer token for agi-maestro stops working immediately",
+          "before": "active",
+          "after": "revoked"
+        }
+      ],
+      "warnings": [
+        "The bearer token issued to agi-maestro will stop working immediately."
+      ],
+      "preview_token": "tok_20261216T000000Z_mcpv000000000006",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    }
+  }
+}

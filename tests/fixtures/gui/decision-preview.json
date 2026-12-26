@@ -1,0 +1,29 @@
+{
+  "family": "findings.decide",
+  "class": "critical",
+  "critical": true,
+  "title": "Apply 2 findings",
+  "items": [
+    {
+      "kind": "finding",
+      "id": "F-20261212-001",
+      "label": "Unchecked query parameter reaches SQL string",
+      "detail": "src/app.py:42 · HIGH",
+      "before": "OPEN",
+      "after": "APPLY"
+    },
+    {
+      "kind": "finding",
+      "id": "F-20261212-002",
+      "label": "Missing rate limit on login endpoint",
+      "detail": "src/auth.py:88 · MEDIUM",
+      "before": "DEFER",
+      "after": "APPLY"
+    }
+  ],
+  "warnings": [
+    "APPLY authorizes repair execution for the selected findings."
+  ],
+  "preview_token": "tok_20261212T100000Z_deadbeefcafebabe",
+  "expires_at": "2026-12-12T10:10:00+00:00"
+}

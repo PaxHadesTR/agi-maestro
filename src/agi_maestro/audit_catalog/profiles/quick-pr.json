@@ -1,0 +1,26 @@
+{
+  "name": "quick-pr",
+  "purpose": "a quick look at a branch's change",
+  "scope": "diff",
+  "discovery_tier": "entry",
+  "evidence": ["E1", "E2"],
+  "time_target_minutes": 10,
+  "program_checks": [],
+  "tool_checks": ["SEC-SECRETS", "SEC-INJECTION", "SEC-EXPOSURE", "SEC-DEPS", "BUG-STATIC"],
+  "passes": [
+    {
+      "key": "security-and-bugs",
+      "title": "Security and bugs in the change",
+      "checks": [
+        "SEC-SECRETS",
+        "SEC-INJECTION",
+        "SEC-EXPOSURE",
+        "BUG-LOGIC",
+        "BUG-ERRORS",
+        "BUG-CONCURRENCY",
+        "BUG-RESOURCE",
+        "BUG-DATA"
+      ]
+    }
+  ]
+}

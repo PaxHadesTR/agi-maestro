@@ -1,0 +1,84 @@
+{
+  "project_key": "alpha",
+  "effective_policy": {
+    "enabled": true,
+    "max_findings": 3,
+    "severities": ["LOW", "MEDIUM"],
+    "categories_allow": [],
+    "categories_deny": ["SECURITY"],
+    "checks_allow": [],
+    "checks_deny": [],
+    "evidence_classes": ["E1", "E2", "E3"],
+    "paths_allow": ["src/**"],
+    "paths_deny": [".github/**", "**/.env*", "**/*.pem", "**/*.key", "**/secrets/**"],
+    "max_changed_files": 5,
+    "max_per_day": 3,
+    "expires_at": null,
+    "allow_single_model_verification": false,
+    "require_family_independence": false
+  },
+  "source": "alpha",
+  "stored": [
+    {
+      "project_key": "*",
+      "policy": {
+        "enabled": false,
+        "max_findings": 3,
+        "severities": ["LOW", "MEDIUM"],
+        "categories_allow": [],
+        "categories_deny": [],
+        "checks_allow": [],
+        "checks_deny": [],
+        "evidence_classes": ["E1", "E2", "E3"],
+        "paths_allow": [],
+        "paths_deny": [".github/**", "**/.env*", "**/*.pem", "**/*.key", "**/secrets/**"],
+        "max_changed_files": 5,
+        "max_per_day": 3,
+        "expires_at": null,
+        "allow_single_model_verification": false,
+        "require_family_independence": false
+      },
+      "updated_by": "owner",
+      "updated_at": "2026-12-12 09:00:00"
+    },
+    {
+      "project_key": "alpha",
+      "policy": {
+        "enabled": true,
+        "max_findings": 3,
+        "severities": ["LOW", "MEDIUM"],
+        "categories_allow": [],
+        "categories_deny": ["SECURITY"],
+        "checks_allow": [],
+        "checks_deny": [],
+        "evidence_classes": ["E1", "E2", "E3"],
+        "paths_allow": ["src/**"],
+        "paths_deny": [".github/**", "**/.env*", "**/*.pem", "**/*.key", "**/secrets/**"],
+        "max_changed_files": 5,
+        "max_per_day": 3,
+        "expires_at": null,
+        "allow_single_model_verification": false,
+        "require_family_independence": false
+      },
+      "updated_by": "owner",
+      "updated_at": "2026-12-12 09:30:00"
+    }
+  ],
+  "default": {
+    "enabled": false,
+    "max_findings": 3,
+    "severities": ["LOW", "MEDIUM"],
+    "categories_allow": [],
+    "categories_deny": [],
+    "checks_allow": [],
+    "checks_deny": [],
+    "evidence_classes": ["E1", "E2", "E3"],
+    "paths_allow": [],
+    "paths_deny": [".github/**", "**/.env*", "**/*.pem", "**/*.key", "**/secrets/**"],
+    "max_changed_files": 5,
+    "max_per_day": 3,
+    "expires_at": null,
+    "allow_single_model_verification": false,
+    "require_family_independence": false
+  }
+}

@@ -1,0 +1,28 @@
+# The owner's own ~/.vibe/config.toml after vibe 3.2.7: the aliases whose provider models vibe's built-in list now
+# names as well. `deepseek-v4-flash` and `glm-5-3` are the same provider model and thinking as the built-in
+# `deepseek-v4-1-flash-1017` and `zai-glm-5-3`; `deepseek-v4-flash-max` names the same provider model at another
+# thinking, which is a model of its own.
+
+[[models]]
+name = "deepseek-v4-1-flash-1017"
+provider = "mistral"
+alias = "deepseek-v4-flash"
+thinking = "high"
+input_price = 0.3
+output_price = 1.2
+
+[[models]]
+name = "deepseek-v4-1-flash-1017"
+provider = "mistral"
+alias = "deepseek-v4-flash-max"
+thinking = "max"
+input_price = 0.3
+output_price = 1.2
+
+[[models]]
+name = "zai-glm-5-3"
+provider = "mistral"
+alias = "glm-5-3"
+thinking = "high"
+input_price = 1.4
+output_price = 4.4

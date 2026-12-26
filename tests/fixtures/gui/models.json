@@ -1,0 +1,201 @@
+{
+  "routing_candidates": {
+    "snapshot_taken_at": "2026-12-21T09:00:00Z",
+    "candidates": [
+      {
+        "ref": "codex:gpt-5",
+        "family": "gpt",
+        "index": 62.0,
+        "index_level": "effort",
+        "latency_seconds": 18.5,
+        "tokens_per_call": 21000,
+        "quota_pool": "Codex",
+        "quota_percent_left": 72.0,
+        "find_accuracy": 0.97,
+        "verify_accuracy": 0.95,
+        "line": "gpt-5",
+        "effort": null
+      },
+      {
+        "ref": "vibe:glm-5-3",
+        "family": "glm",
+        "index": null,
+        "index_level": null,
+        "latency_seconds": 24.0,
+        "tokens_per_call": 12000,
+        "quota_pool": "Vibe",
+        "quota_percent_left": 90.0,
+        "find_accuracy": 0.9,
+        "verify_accuracy": 0.92,
+        "line": "glm-5-3",
+        "effort": null
+      }
+    ],
+    "pins": {"STANDARD": ["codex:gpt-5"]},
+    "error": null
+  },
+  "catalog_version": "2",
+  "host": "agy",
+  "proposal": {
+    "version_id": "RT-agy-20261212T100000Z-1a2b3c4d",
+    "created_at": "2026-12-12T10:00:00.000000Z",
+    "base_version": "rt-20261210",
+    "assignments": {
+      "STANDARD": ["codex:gpt-5.2"],
+      "VERIFICATION": ["gemini:gemini-2.5-pro"]
+    },
+    "changes": [
+      {
+        "tier": "STANDARD",
+        "from": ["codex:gpt-5"],
+        "to": ["codex:gpt-5.2"]
+      }
+    ],
+    "approval": "Human: `agimaestro models proposal approve <version_id>` in an interactive terminal."
+  },
+  "history": [
+    {
+      "version_id": "rt-20261210",
+      "status": "ACTIVE",
+      "assignments": {
+        "STANDARD": ["codex:gpt-5"],
+        "VERIFICATION": ["gemini:gemini-2.5-pro"]
+      },
+      "created_at": "2026-12-10T08:55:00.000000Z",
+      "decided_at": "2026-12-10T09:00:00.000000Z",
+      "decided_by": "owner",
+      "decision_note": "Approved after gate measurements."
+    },
+    {
+      "version_id": "rt-20261201",
+      "status": "SUPERSEDED",
+      "assignments": {
+        "STANDARD": ["codex:gpt-4.1"],
+        "VERIFICATION": ["gemini:gemini-2.5-pro"]
+      },
+      "created_at": "2026-12-01T08:00:00.000000Z",
+      "decided_at": "2026-12-01T08:10:00.000000Z",
+      "decided_by": "owner",
+      "decision_note": "Superseded by rt-20261210."
+    }
+  ],
+  "auto_approve": {
+    "enabled": true,
+    "last_auto_approval": null
+  },
+  "research": null,
+  "review": {
+    "review_id": "MR-20261222T120000Z-1a2b3c4d",
+    "created_at": "2026-12-22T12:00:00.000000Z",
+    "status": "ACCEPTED",
+    "reasons": ["setup"],
+    "notes": "Ordered by quality and pool coverage.",
+    "backend": "claude",
+    "model": "claude:opus",
+    "error": null,
+    "applied": "rt-20261210"
+  },
+  "routing_table": {
+    "host": "agy",
+    "version": "rt-20261210",
+    "source": "approved",
+    "approved_by": "owner",
+    "approved_at": "2026-12-10 09:00:00",
+    "assignments": {
+      "STANDARD": ["codex:gpt-5"],
+      "VERIFICATION": ["gemini:gemini-2.5-pro"]
+    },
+    "candidates": {
+      "STANDARD": [
+        { "ref": "codex:gpt-5", "family": "openai" }
+      ],
+      "VERIFICATION": [
+        { "ref": "gemini:gemini-2.5-pro", "family": "google" }
+      ]
+    }
+  },
+  "table_health": {
+    "status": "HEALTHY",
+    "host": "agy",
+    "table_version": "rt-20261210",
+    "missing_models": [],
+    "tiers": [
+      {
+        "tier": "STANDARD",
+        "model": "codex:gpt-5",
+        "in_catalog": true,
+        "policy_violation": null,
+        "candidates": [
+          {
+            "ref": "codex:gpt-5",
+            "family": "openai",
+            "in_catalog": true,
+            "policy_violation": null,
+            "advisor_reason": "Strongest available model in pool."
+          }
+        ]
+      }
+    ]
+  },
+  "catalog": {
+    "backend": "agy",
+    "snapshot_id": "cat-1",
+    "catalog_sha256": "abc123",
+    "observed_at": "2026-12-12 08:00:00",
+    "model_count": 2,
+    "last_checked_at": "2026-12-12 08:00:00",
+    "last_status": "OK",
+    "last_error": null,
+    "consecutive_errors": 0,
+    "last_change": null,
+    "models": [
+      {
+        "slug": "gemini-2.5-pro",
+        "display_model_name": "Gemini 2.5 Pro",
+        "family": "google",
+        "effort": "high",
+        "dispatch_allowed_by_policy": true,
+        "tier": "VERIFICATION",
+        "probe": {
+          "status": "PASSED",
+          "score": 0.92,
+          "recall": 0.9,
+          "precision": 0.95,
+          "fabricated_count": 0,
+          "latency_seconds": 12.4,
+          "total_tokens": 4200,
+          "attestation_status": "ATTESTED",
+          "suite_version": "v1",
+          "suite_sha256": "sha-v1",
+          "probed_at": "2026-12-10 08:30:00"
+        }
+      },
+      {
+        "slug": "gemini-2.5-flash",
+        "display_model_name": "Gemini 2.5 Flash",
+        "family": "google",
+        "effort": "medium",
+        "dispatch_allowed_by_policy": true,
+        "tier": null,
+        "probe": null
+      }
+    ]
+  },
+  "measurements": {
+    "gemini-2.5-pro": {
+      "complete": true,
+      "find_accuracy": 0.88,
+      "verify_accuracy": 0.94,
+      "category_recall": { "security": 0.9 },
+      "category_counts": { "security": 10 },
+      "measured_at": "2026-12-10 08:45:00"
+    }
+  },
+  "dispatch_backends": [
+    {
+      "backend": "codex",
+      "available": true,
+      "detail": "codex 1.0"
+    }
+  ]
+}

@@ -1,0 +1,773 @@
+/* Application shell, responsive navigation, advisor panel, and auth page layouts. */
+
+/* --- Centered authentication screens (first-run, sign-in, boot error) -------- */
+
+.agm-auth-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6) var(--space-4);
+  background-color: var(--bg-page);
+  position: relative;
+}
+
+.agm-auth-topbar {
+  position: fixed;
+  top: var(--space-4);
+  right: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.agm-auth-wrap {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.agm-auth-card {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.agm-auth-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--text-secondary);
+}
+
+.agm-auth-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.agm-auth-subtitle {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+}
+
+.agm-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.agm-auth-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.agm-auth-actions .agm-btn {
+  width: 100%;
+  justify-content: center;
+  min-height: 36px;
+}
+
+.agm-auth-footnote {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: var(--leading-normal);
+  padding: 0 var(--space-2);
+}
+
+/* --- Main application shell -------------------------------------------------- */
+
+.agm-shell {
+  display: grid;
+  grid-template-columns: var(--nav-width) minmax(0, 1fr) var(--advisor-width);
+  grid-template-rows: 100vh;
+  min-height: 100vh;
+  background-color: var(--bg-page);
+}
+
+.agm-shell--advisor-collapsed {
+  grid-template-columns: var(--nav-width) minmax(0, 1fr) var(--advisor-rail-width);
+}
+
+/* Left navigation */
+.agm-nav {
+  grid-column: 1;
+  background-color: var(--bg-surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav);
+  overflow: hidden;
+}
+
+.agm-nav-head {
+  height: var(--header-height);
+  padding: 0 var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.agm-nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.agm-nav-brand:hover {
+  text-decoration: none;
+}
+
+.agm-nav-menu-btn {
+  display: none;
+}
+
+.agm-nav-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.agm-nav-list {
+  list-style: none;
+  padding: var(--space-3) var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  overflow-y: auto;
+}
+
+.agm-nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  color: var(--text-secondary);
+  font-size: var(--text-base);
+  font-weight: var(--weight-normal);
+  text-decoration: none;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  min-height: 36px;
+}
+
+.agm-nav-link:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.agm-nav-link[aria-current="page"] {
+  background-color: var(--bg-selected);
+  color: var(--text);
+  font-weight: var(--weight-semibold);
+}
+
+.agm-nav-link-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agm-nav-count {
+  flex-shrink: 0;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background-color: var(--warning-bg);
+  color: var(--warning);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.agm-nav-count--danger {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+}
+
+.agm-nav-count--warning {
+  background-color: var(--warning-bg);
+  color: var(--warning);
+}
+
+.agm-nav-footer {
+  border-top: 1px solid var(--border);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.agm-nav-health {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.agm-health-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.agm-health-dot--success {
+  background-color: var(--success);
+}
+
+.agm-health-dot--warning {
+  background-color: var(--warning);
+}
+
+.agm-health-dot--danger {
+  background-color: var(--danger);
+}
+
+.agm-nav-footer-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.agm-nav-signout {
+  width: 100%;
+  justify-content: flex-start;
+  color: var(--text-secondary);
+}
+
+.agm-nav-signout:hover {
+  color: var(--text);
+}
+
+/* Center workspace: header + scrollable main */
+.agm-workspace {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.agm-header {
+  min-height: var(--header-height);
+  padding: var(--space-2) var(--space-5);
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap; /* the advisor panel leaves the page narrow in a wide window: the buttons then take their own line */
+  gap: var(--space-2) var(--space-4);
+  flex-shrink: 0;
+  z-index: var(--z-header);
+}
+
+.agm-header-titles {
+  display: flex;
+  flex: 1 1 240px;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.agm-header-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.agm-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.agm-breadcrumb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.agm-breadcrumb-link {
+  color: var(--text-secondary);
+}
+
+.agm-breadcrumb-link:hover {
+  color: var(--accent);
+}
+
+.agm-breadcrumb-sep {
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+}
+
+.agm-header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 100%;
+}
+
+.agm-header-actions {
+  display: flex;
+  flex-wrap: wrap; /* a run's page has five buttons: in a narrow page they take a second line, never leave it */
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* The scroller is the containing block of the absolutely positioned helpers inside it (the visually hidden
+ * table captions, the toggle inputs): without it they are placed against the page, escape the clipping and
+ * make the whole page scroll past the shell into empty space. */
+.agm-main-scroll {
+  position: relative;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.agm-main {
+  width: 100%;
+  max-width: var(--main-max-width);
+  margin: 0 auto;
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  container-type: inline-size;
+}
+
+.agm-main--wide {
+  max-width: 1600px;
+}
+
+/* Two-column layouts only when the main area itself is at least 1100px wide;
+ * otherwise stack cleanly so tables keep full width. */
+.agm-two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.agm-two-col--project {
+  grid-template-areas:
+    "summary"
+    "primary";
+}
+
+.agm-project-summary {
+  grid-area: summary;
+  min-width: 0;
+}
+
+.agm-project-primary {
+  grid-area: primary;
+  min-width: 0;
+}
+
+@container (min-width: 1100px) {
+  .agm-two-col {
+    grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.85fr);
+  }
+
+  .agm-two-col--project {
+    grid-template-areas: "primary summary";
+  }
+
+  .agm-two-col--run {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+
+  .agm-summary-facts {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+}
+
+/* Right advisor panel */
+.agm-advisor {
+  grid-column: 3;
+  background-color: var(--bg-surface);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.agm-advisor-resizer {
+  position: absolute;
+  top: 0;
+  left: -3px;
+  bottom: 0;
+  width: 6px;
+  cursor: col-resize;
+  z-index: 2;
+  background-color: transparent;
+  transition: background-color var(--transition-fast);
+}
+
+.agm-advisor-resizer:hover,
+.agm-advisor-resizer:focus-visible,
+.agm-advisor-resizer--active {
+  background-color: var(--accent);
+}
+
+.agm-advisor-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+}
+
+.agm-advisor-head {
+  min-height: var(--header-height);
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.agm-advisor-head-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.agm-advisor-title-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.agm-advisor-title {
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+
+.agm-advisor-subtitle {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  line-height: 1.3;
+  min-height: 15px;
+}
+
+.agm-advisor-head-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.agm-advisor-body-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.agm-advisor-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.agm-advisor-body--centered {
+  justify-content: center;
+}
+
+.agm-advisor-empty {
+  background-color: var(--bg-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.agm-advisor-empty-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text);
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-base);
+}
+
+.agm-advisor-composer {
+  border-top: 1px solid var(--border);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.agm-advisor-input {
+  width: 100%;
+  min-height: 68px;
+  max-height: 180px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  resize: vertical;
+  transition: border-color var(--transition-fast);
+}
+
+.agm-advisor-input:focus {
+  border-color: var(--accent);
+}
+
+.agm-advisor-input:disabled {
+  border-color: var(--border);
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  resize: none;
+  cursor: not-allowed;
+}
+
+.agm-advisor-input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.agm-advisor-input:disabled::placeholder {
+  color: var(--text-secondary);
+}
+
+/* Collapsed 44px rail */
+.agm-advisor--collapsed .agm-advisor-resizer,
+.agm-advisor--collapsed .agm-advisor-content {
+  display: none;
+}
+
+.agm-advisor-rail {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  padding-top: var(--space-3);
+  gap: var(--space-2);
+  height: 100%;
+  width: var(--advisor-rail-width);
+}
+
+.agm-advisor--collapsed .agm-advisor-rail {
+  display: flex;
+}
+
+.agm-advisor-rail-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  justify-content: center;
+}
+
+.agm-advisor-backdrop {
+  display: none;
+}
+
+/* --- Below 1100px: advisor panel opens as an overlay over the main column ---- */
+@media (max-width: 1100px) {
+  .agm-shell,
+  .agm-shell--advisor-collapsed {
+    grid-template-columns: var(--nav-width) minmax(0, 1fr) var(--advisor-rail-width);
+  }
+
+  .agm-advisor:not(.agm-advisor--collapsed) {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(var(--advisor-width), calc(100vw - 48px));
+    z-index: var(--z-advisor-overlay);
+    box-shadow: var(--shadow-floating);
+  }
+
+  .agm-advisor-resizer {
+    display: none;
+  }
+
+  .agm-advisor-backdrop--visible {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background-color: var(--scrim);
+    z-index: calc(var(--z-advisor-overlay) - 1);
+  }
+}
+
+/* --- Below 760px: nav becomes a top bar with a menu button ------------------- */
+@media (max-width: 760px) {
+  .agm-shell,
+  .agm-shell--advisor-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .agm-nav {
+    grid-column: 1;
+    grid-row: 1;
+    height: auto;
+    position: sticky;
+    top: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .agm-nav-menu-btn {
+    display: inline-flex;
+  }
+
+  .agm-nav-body {
+    display: none;
+    max-height: calc(100vh - var(--header-height));
+    border-top: 1px solid var(--border);
+  }
+
+  .agm-nav--menu-open .agm-nav-body {
+    display: flex;
+  }
+
+  .agm-workspace {
+    grid-column: 1;
+    grid-row: 2;
+    height: auto;
+    min-height: calc(100vh - var(--header-height));
+    overflow: visible;
+  }
+
+  .agm-main-scroll {
+    overflow: visible;
+  }
+
+  .agm-main {
+    padding: var(--space-4);
+  }
+
+  .agm-header {
+    padding: var(--space-2) var(--space-4);
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  /* A screen with two buttons left no room for its own title: the time stamp is the first thing a narrow header can do
+   * without, and the buttons take a line of their own when they do not fit beside the title. */
+  .agm-header-actions > .agm-section-meta {
+    display: none;
+  }
+
+  .agm-header-titles {
+    flex: 1 1 auto;
+  }
+
+  .agm-advisor.agm-advisor--collapsed {
+    position: fixed;
+    right: var(--space-3);
+    bottom: var(--space-3);
+    height: auto;
+    width: auto;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-floating);
+    z-index: var(--z-advisor-overlay);
+  }
+
+  .agm-advisor--collapsed .agm-advisor-rail {
+    width: auto;
+    height: auto;
+    padding: var(--space-1);
+    flex-direction: row;
+  }
+}
+
+/* --- Session-ended overlay over current shell -------------------------------- */
+
+.agm-session-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background-color: var(--scrim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.agm-session-overlay .agm-auth-card {
+  box-shadow: var(--shadow-floating);
+}
+
+.agm-session-overlay .agm-auth-footnote {
+  color: var(--text);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-3);
+}

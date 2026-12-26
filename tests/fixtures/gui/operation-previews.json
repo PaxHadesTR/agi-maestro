@@ -1,0 +1,295 @@
+{
+  "previews": {
+    "models.sync": {
+      "family": "models.sync",
+      "class": "critical",
+      "critical": true,
+      "title": "Sync model catalogue",
+      "items": [
+        {
+          "kind": "command",
+          "id": "agy_models",
+          "label": "agy models",
+          "detail": "Reads the current model catalogue from the agy CLI",
+          "before": null,
+          "after": "sync"
+        },
+        {
+          "kind": "model",
+          "id": "gemini-2.5-flash",
+          "label": "gemini-2.5-flash",
+          "detail": "probe + measure (2 gate calls: FIND + VERIFY) · pool: Antigravity",
+          "before": "unmeasured",
+          "after": "probe + measure"
+        }
+      ],
+      "warnings": [
+        "With --probe or --measure enabled, this operation spends model quota."
+      ],
+      "preview_token": "tok_20261216T000000Z_sync000000000001",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    },
+    "models.measure": {
+      "family": "models.measure",
+      "class": "critical",
+      "critical": true,
+      "title": "Measure 2 models",
+      "items": [
+        {
+          "kind": "model",
+          "id": "gemini-2.5-flash",
+          "label": "gemini-2.5-flash",
+          "detail": "2 calls (FIND + VERIFY) · pool: Antigravity · budget: model_measure",
+          "before": "unmeasured",
+          "after": "FIND + VERIFY"
+        },
+        {
+          "kind": "model",
+          "id": "codex:gpt-5",
+          "label": "codex:gpt-5",
+          "detail": "2 calls (FIND + VERIFY) · pool: Codex · budget: model_measure",
+          "before": "unmeasured",
+          "after": "FIND + VERIFY"
+        },
+        {
+          "kind": "pool",
+          "id": "Antigravity",
+          "label": "Quota pool: Antigravity",
+          "detail": "2 calls · budget scope: model_measure",
+          "before": null,
+          "after": "2 calls"
+        },
+        {
+          "kind": "pool",
+          "id": "Codex",
+          "label": "Quota pool: Codex",
+          "detail": "2 calls · budget scope: model_measure",
+          "before": null,
+          "after": "2 calls"
+        }
+      ],
+      "warnings": [
+        "Runs FIND and VERIFY calls against the listed quota pools."
+      ],
+      "preview_token": "tok_20261216T000000Z_meas000000000002",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    },
+    "models.probe": {
+      "family": "models.probe",
+      "class": "critical",
+      "critical": true,
+      "title": "Probe 1 model",
+      "items": [
+        {
+          "kind": "model",
+          "id": "gemini-2.5-flash",
+          "label": "gemini-2.5-flash",
+          "detail": "4 fixtures · pool: Antigravity",
+          "before": "unprobed",
+          "after": "4 fixtures"
+        }
+      ],
+      "warnings": [
+        "Probing runs fixture calls and spends model quota."
+      ],
+      "preview_token": "tok_20261216T000000Z_prob000000000003",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    },
+    "models.research": {
+      "family": "models.research",
+      "class": "critical",
+      "critical": true,
+      "title": "Research 1 model line",
+      "items": [
+        {
+          "kind": "line",
+          "id": "gpt-5",
+          "label": "gpt-5",
+          "detail": "Research model: codex:gpt-5 · pool: Codex",
+          "before": null,
+          "after": "research"
+        }
+      ],
+      "warnings": [
+        "Research results are recorded as untrusted evidence and never approve a routing table by themselves."
+      ],
+      "preview_token": "tok_20261216T000000Z_rsch000000000004",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    },
+    "models.evidence": {
+      "family": "models.evidence",
+      "class": "critical",
+      "critical": true,
+      "title": "Collect benchmark evidence",
+      "items": [
+        {
+          "kind": "source",
+          "id": "published_benchmarks",
+          "label": "Published benchmark sources",
+          "detail": "Read through AGI Maestro's own fetcher",
+          "before": null,
+          "after": "collect"
+        }
+      ],
+      "warnings": [],
+      "preview_token": "tok_20261216T000000Z_evid000000000005",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    },
+    "models.setup": {
+      "family": "models.setup",
+      "class": "critical",
+      "critical": true,
+      "title": "Run model setup",
+      "items": [
+        {
+          "kind": "step",
+          "id": "probe",
+          "label": "1. Probe eligible models",
+          "detail": "Fixture probes on eligible models",
+          "before": null,
+          "after": "probe"
+        },
+        {
+          "kind": "step",
+          "id": "evidence",
+          "label": "2. Collect published benchmark evidence",
+          "detail": "Published sources via the built-in fetcher",
+          "before": null,
+          "after": "evidence"
+        },
+        {
+          "kind": "step",
+          "id": "gate",
+          "label": "3. Run quality measurement gate",
+          "detail": "FIND + VERIFY calls across configured pools",
+          "before": null,
+          "after": "gate"
+        },
+        {
+          "kind": "step",
+          "id": "propose",
+          "label": "4. Store a routing proposal",
+          "detail": "A proposal will wait for routing.proposal.approve",
+          "before": null,
+          "after": "propose"
+        }
+      ],
+      "warnings": [
+        "Runs in the background as an Engine job, spends model quota, and creates a proposal waiting for your approval."
+      ],
+      "preview_token": "tok_20261216T000000Z_setp000000000006",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    },
+    "models.propose": {
+      "family": "models.propose",
+      "class": "critical",
+      "critical": true,
+      "title": "Create routing proposal",
+      "items": [
+        {
+          "kind": "proposal",
+          "id": "routing_proposal",
+          "label": "Routing table proposal",
+          "detail": "Stored as PROPOSED and waits for routing.proposal.approve",
+          "before": null,
+          "after": "PROPOSED"
+        }
+      ],
+      "warnings": [],
+      "preview_token": "tok_20261216T000000Z_prop000000000007",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    },
+    "remediations.replan": {
+      "family": "remediations.replan",
+      "class": "critical",
+      "critical": true,
+      "title": "Replan 1 rejected fix",
+      "items": [
+        {
+          "kind": "finding",
+          "id": "F-20261212-001",
+          "label": "Unchecked query parameter reaches SQL string",
+          "detail": "src/app.py:42 · planner: codex:gpt-5 · reviewer: gemini:gemini-2.5-pro",
+          "before": "remediation rejected",
+          "after": "replan"
+        }
+      ],
+      "warnings": [
+        "Runs planner and independent reviewer model calls (spends quota)."
+      ],
+      "preview_token": "tok_20261216T000000Z_rpln000000000008",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    },
+    "execution.start": {
+      "family": "execution.start",
+      "class": "critical",
+      "critical": true,
+      "title": "Start approved execution",
+      "items": [
+        {
+          "kind": "approval",
+          "id": "APPR-20261212T101400Z-9a8b7c6d",
+          "label": "Approval APPR-20261212T101400Z-9a8b7c6d",
+          "detail": "fix_mode: headless · Engine job queued in background",
+          "before": "AUTHORIZED",
+          "after": "QUEUED"
+        },
+        {
+          "kind": "finding",
+          "id": "F-20261212-001",
+          "label": "Unchecked query parameter reaches SQL string",
+          "detail": "src/app.py:42 · HIGH",
+          "before": "APPLY",
+          "after": "EXECUTING"
+        }
+      ],
+      "warnings": [
+        "Starts an Engine execution job for the approved findings in an isolated worktree."
+      ],
+      "preview_token": "tok_20261216T000000Z_exec000000000009",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    },
+    "engine.restart": {
+      "family": "engine.restart",
+      "class": "critical",
+      "critical": true,
+      "title": "Restart Engine",
+      "items": [
+        {
+          "kind": "engine",
+          "id": "engine",
+          "label": "AGI Maestro Engine",
+          "detail": "Running jobs keep their leases and resume; every GUI session ends",
+          "before": "RUNNING",
+          "after": "RESTARTING"
+        }
+      ],
+      "warnings": [
+        "Every GUI session ends because sessions live in Engine memory; you will sign in again after restart."
+      ],
+      "preview_token": "tok_20261216T000000Z_rstr000000000010",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    },
+    "engine.stop": {
+      "family": "engine.stop",
+      "class": "critical",
+      "critical": true,
+      "title": "Stop Engine",
+      "items": [
+        {
+          "kind": "engine",
+          "id": "engine",
+          "label": "AGI Maestro Engine",
+          "detail": "Stops the Engine and this GUI; restart from desktop shortcut AGI Maestro or agimaestro engine start",
+          "before": "RUNNING",
+          "after": "STOPPED"
+        }
+      ],
+      "warnings": [
+        "Stopping the Engine stops this GUI as well. Start it again using the AGI Maestro desktop shortcut or agimaestro engine start."
+      ],
+      "preview_token": "tok_20261216T000000Z_stop000000000011",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    }
+  }
+}

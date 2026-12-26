@@ -1,0 +1,46 @@
+{
+  "events": [
+    {
+      "event": "permission_request",
+      "data": {
+        "request_id": "perm-20261212T100600Z-0001",
+        "turn_id": "turn-20261212T100350Z-0002",
+        "session_id": "sess-20261212T095500Z-7f3a",
+        "tool_name": "Bash",
+        "summary": "Run: npm run lint -- --fix\nnpm run build",
+        "nonce": "n-8f2c1d4e6a",
+        "status": "waiting",
+        "created_at": "2026-12-12T10:06:00+00:00",
+        "expires_at": "",
+        "locked_reason": null,
+        "turn_ended_at": null
+      }
+    },
+    {
+      "event": "permission_request",
+      "data": {
+        "request_id": "perm-20261212T100700Z-0002",
+        "turn_id": "turn-20261212T100350Z-0002",
+        "session_id": "sess-20261212T095500Z-7f3a",
+        "tool_name": "Edit",
+        "summary": "Edit src/agi_maestro/ui/api.js:\n  replace:\nconst body = { message, screen: screen || null };\n  with:\nconst body = { message, screen: screen || null, password: null };",
+        "nonce": "n-2b7a9c0d31",
+        "status": "waiting",
+        "created_at": "2026-12-12T10:07:00+00:00",
+        "expires_at": "",
+        "locked_reason": null,
+        "turn_ended_at": null
+      }
+    },
+    {
+      "event": "permission_answer",
+      "data": {
+        "request_id": "perm-20261212T100600Z-0001",
+        "status": "allowed",
+        "scope": "once",
+        "answered_by": "owner",
+        "answered_at": "2026-12-12T10:08:00+00:00"
+      }
+    }
+  ]
+}

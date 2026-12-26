@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
+  pull_request:
+    branches:
+      - main
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
+  schedule:
+    - cron: "17 3 * * 1"  # weekly, also runs macOS (the most expensive runner) - ADR 0010
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch or PR cancels the run it replaces.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    # The serial Windows suite took about 30 minutes in phase 5; with -n auto it is a fraction of that. 50 stays as a
+    # ceiling for a slow runner.
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && fromJSON('["windows-latest", "ubuntu-latest", "macos-latest"]') || fromJSON('["windows-latest", "ubuntu-latest"]') }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Configure Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          # The oldest supported Python on Linux and a new one on the others: what only one of them reads or offers
+          # shows here, at no extra minute.
+          python-version: ${{ matrix.os == 'ubuntu-latest' && '3.11' || '3.14' }}
+
+      - name: Configure git identity for tests
+        run: |
+          git config --global user.name "CI"
+          git config --global user.email "ci@example.invalid"
+
+      - name: Install test dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Run Python compilation
+        run: python -B -m compileall -q src tests
+
+      - name: Run Python suite
+        # pytest-xdist: the suite runs on every core. It is dominated by git and other subprocesses, which are slow to
+        # start on Windows, so it parallelises well (about 5x locally).
+        run: python -B -m pytest -p no:cacheprovider -q --tb=short -n auto
+
+  package:
+    # The suite runs from the source tree; this job installs the package the way a user does (`pip install .`) on the
+    # oldest supported Python, then imports every module and checks the runtime data files from outside the checkout.
+    name: package (${{ matrix.os }}, Python 3.11)
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Configure Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+
+      - name: Install the package into a fresh virtual environment
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/pkg-venv"
+          if [ -x "$RUNNER_TEMP/pkg-venv/Scripts/python.exe" ]; then
+            echo "PKG_PYTHON=$RUNNER_TEMP/pkg-venv/Scripts/python.exe" >> "$GITHUB_ENV"
+          else
+            echo "PKG_PYTHON=$RUNNER_TEMP/pkg-venv/bin/python" >> "$GITHUB_ENV"
+          fi
+          venv_python="$RUNNER_TEMP/pkg-venv/Scripts/python.exe"
+          [ -x "$venv_python" ] || venv_python="$RUNNER_TEMP/pkg-venv/bin/python"
+          "$venv_python" -m pip install --quiet .
+
+      - name: Check the installed package
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        run: |
+          cp "$GITHUB_WORKSPACE/.github/scripts/package_smoke.py" ./package_smoke.py
+          "$PKG_PYTHON" -I package_smoke.py

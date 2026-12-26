@@ -1,0 +1,40 @@
+{
+  "name": "pre-release",
+  "purpose": "a broad run before a release",
+  "scope": "full",
+  "discovery_tier": "default",
+  "evidence": ["E1", "E2", "E3", "E4"],
+  "time_target_minutes": 90,
+  "program_checks": ["TEST-CI", "PERF-BENCH", "UI-RUNTIME"],
+  "tool_checks": ["SEC-SECRETS", "SEC-INJECTION", "SEC-EXPOSURE", "SEC-DEPS", "BUG-STATIC", "INFRA-CI-SECURITY", "INFRA-CONTAINER"],
+  "passes": [
+    {
+      "key": "security",
+      "title": "Security and trust boundaries",
+      "checks": ["SEC-INJECTION", "SEC-AUTHZ", "SEC-SECRETS", "SEC-EXPOSURE", "SEC-DEPS"]
+    },
+    {
+      "key": "reliability",
+      "title": "Runtime reliability",
+      "checks": ["BUG-CONCURRENCY", "BUG-RESOURCE", "BUG-ERRORS"]
+    },
+    {
+      "key": "correctness",
+      "title": "Correctness, data and contracts",
+      "checks": [
+        "BUG-LOGIC",
+        "BUG-DATA",
+        "ARCH-CONTRACTS",
+        "UI-STATES",
+        "TEST-GAP",
+        "TEST-VACUOUS",
+        "TEST-REAL-SERVICES"
+      ]
+    },
+    {
+      "key": "advisory",
+      "title": "Architecture, performance, accessibility and configuration",
+      "checks": ["ARCH-STRUCTURE", "PERF-HOTPATH", "UI-A11Y-STATIC", "INFRA-CONFIG"]
+    }
+  ]
+}

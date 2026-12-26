@@ -1,0 +1,27 @@
+{
+  "name": "security-deep",
+  "purpose": "a deep security run",
+  "scope": "full",
+  "discovery_tier": "frontier",
+  "evidence": ["E1", "E2", "E3"],
+  "time_target_minutes": 60,
+  "program_checks": [],
+  "tool_checks": ["SEC-SECRETS", "SEC-INJECTION", "SEC-EXPOSURE", "SEC-DEPS", "INFRA-CI-SECURITY", "INFRA-CONTAINER"],
+  "passes": [
+    {
+      "key": "injection",
+      "title": "Injection and taint",
+      "checks": ["SEC-INJECTION"]
+    },
+    {
+      "key": "authorization",
+      "title": "Authorization and isolation",
+      "checks": ["SEC-AUTHZ"]
+    },
+    {
+      "key": "secrets-and-exposure",
+      "title": "Secrets, exposure, dependencies and CI",
+      "checks": ["SEC-SECRETS", "SEC-EXPOSURE", "SEC-DEPS", "INFRA-CONTAINER", "BUG-ERRORS"]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "project_key": "alpha",
+  "display_name": "Alpha",
+  "approval_mode": "simple",
+  "delivery_mode": "local",
+  "test_command": ["pytest", "-q"],
+  "test_timeout_seconds": 300,
+  "test_isolation": "auto",
+  "test_image": "python:3.12-slim",
+  "allow_reserve_models": false,
+  "fix_mode": "headless",
+  "audit_profile": "standard",
+  "runtime_exposure": "none",
+  "report_publish": "off",
+  "report_publish_path": "reports/agi-maestro",
+  "report_publish_branch": "agi-maestro-reports",
+  "embeddings_remote": "allowed"
+}

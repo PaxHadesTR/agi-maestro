@@ -1,0 +1,156 @@
+{
+  "generated_at": "2026-12-12T10:00:00+00:00",
+  "period": {
+    "name": "7d",
+    "start": "2026-12-05T10:00:00+00:00",
+    "end": "2026-12-12T10:00:00+00:00",
+    "days": 7.0,
+    "requested_days": 7.0,
+    "cut_to_days": null
+  },
+  "group_by": "project",
+  "totals": {
+    "requests": 14,
+    "input_tokens": 95000,
+    "output_tokens": 25000,
+    "total_tokens": 120000,
+    "cost_usd": 0.42
+  },
+  "groups": [
+    {
+      "key": "alpha",
+      "requests": 10,
+      "input_tokens": 70000,
+      "output_tokens": 18000,
+      "total_tokens": 88000,
+      "cost_usd": 0.31
+    },
+    {
+      "key": "advisor",
+      "requests": 4,
+      "input_tokens": 25000,
+      "output_tokens": 7000,
+      "total_tokens": 32000,
+      "cost_usd": 0.11
+    }
+  ],
+  "quota": {
+    "windows": [
+      {
+        "pool": "Codex",
+        "provider": "openai",
+        "via": "codex",
+        "window": "5h",
+        "percent_left": 78.0,
+        "percent_left_before_reset": null,
+        "reset_at": "2026-12-12T13:00:00+00:00",
+        "read_at": "2026-12-12T09:55:00+00:00",
+        "source": "codex",
+        "stale": false,
+        "expired": false,
+        "forecast": {
+          "status": "known",
+          "reason": null,
+          "reason_code": null,
+          "runs_out_at": "2026-12-12T18:00:00+00:00",
+          "seconds_left": 28800.0,
+          "percent_per_hour": 9.75,
+          "samples": 4,
+          "before_reset": false,
+          "exhausted": false
+        },
+        "reserve": {
+          "percent": 20,
+          "for": ["verification", "repair"],
+          "state": "enforced",
+          "reason": null
+        },
+        "capacity": {
+          "calls_per_window": 412.0,
+          "percent_per_call": 0.243,
+          "calls": 9,
+          "pairs": 4,
+          "detail": "about 412 calls per five-hour window"
+        }
+      },
+      {
+        "pool": "Claude and GPT models",
+        "provider": "google-antigravity",
+        "via": "agy",
+        "window": "5h",
+        "percent_left": 64.0,
+        "percent_left_before_reset": null,
+        "reset_at": "2026-12-12T14:00:00+00:00",
+        "read_at": "2026-12-12T09:55:00+00:00",
+        "source": "agy",
+        "stale": false,
+        "expired": false,
+        "forecast": {
+          "status": "known",
+          "reason": null,
+          "reason_code": null,
+          "runs_out_at": "2026-12-12T19:00:00+00:00",
+          "seconds_left": 32400.0,
+          "percent_per_hour": 7.1,
+          "samples": 3,
+          "before_reset": false,
+          "exhausted": false
+        },
+        "reserve": {
+          "percent": 20,
+          "for": ["verification", "repair"],
+          "state": "enforced",
+          "reason": null
+        },
+        "capacity": {
+          "calls_per_window": 35.0,
+          "percent_per_call": 2.86,
+          "calls": 12,
+          "pairs": 3,
+          "detail": "about 35 calls per five-hour window"
+        }
+      },
+      {
+        "pool": "Mistral API",
+        "provider": "mistral",
+        "via": "vibe",
+        "window": null,
+        "percent_left": null,
+        "percent_left_before_reset": null,
+        "reset_at": null,
+        "read_at": null,
+        "source": "",
+        "stale": false,
+        "expired": false,
+        "forecast": {
+          "status": "unknown",
+          "reason": "no reader for this pool",
+          "reason_code": "no_reader",
+          "runs_out_at": null,
+          "seconds_left": null,
+          "percent_per_hour": null,
+          "samples": 0,
+          "before_reset": null,
+          "exhausted": false
+        },
+        "reserve": {
+          "percent": null,
+          "for": [],
+          "state": "off",
+          "reason": "quota is unknown"
+        },
+        "capacity": {
+          "calls_per_window": null,
+          "percent_per_call": null,
+          "calls": 0,
+          "pairs": 0,
+          "detail": "quota capacity unknown: no sample of this window is recorded"
+        }
+      }
+    ],
+    "pools_without_reader": ["Mistral API"]
+  },
+  "retention": {
+    "record_days": 30
+  }
+}

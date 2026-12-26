@@ -1,0 +1,5 @@
+{
+  "webhook": true,
+  "origin": "https://hooks.example.com",
+  "format": "generic"
+}

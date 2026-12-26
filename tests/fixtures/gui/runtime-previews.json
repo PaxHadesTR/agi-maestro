@@ -1,0 +1,270 @@
+{
+  "previews": {
+    "context.set": {
+      "family": "context.set",
+      "class": "offmachine",
+      "critical": true,
+      "title": "Change the runtime context of alpha",
+      "items": [
+        {
+          "kind": "field",
+          "id": "argv",
+          "label": "Start command",
+          "detail": "python -m http.server 8000",
+          "before": "python -m http.server 8080",
+          "after": "python -m http.server 8000"
+        },
+        {
+          "kind": "field",
+          "id": "working_dir",
+          "label": "Working directory",
+          "detail": "/repos/alpha",
+          "before": "/repos/alpha",
+          "after": "/repos/alpha"
+        },
+        {
+          "kind": "field",
+          "id": "port",
+          "label": "Port",
+          "detail": "8000",
+          "before": "8080",
+          "after": "8000"
+        },
+        {
+          "kind": "field",
+          "id": "readiness",
+          "label": "Readiness probe",
+          "detail": "/health every 2s, 5s timeout, 120s to start",
+          "before": "/health every 2s, 5s timeout, 120s to start",
+          "after": "/health every 2s, 5s timeout, 120s to start"
+        },
+        {
+          "kind": "env",
+          "id": "APP_ENV",
+          "label": "Environment variable APP_ENV",
+          "detail": "value never shown",
+          "before": "set",
+          "after": "set"
+        },
+        {
+          "kind": "image",
+          "id": "python:3.12-slim",
+          "label": "python:3.12-slim",
+          "detail": "local image id sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+          "before": "python:3.12-slim",
+          "after": "python:3.12-slim"
+        }
+      ],
+      "warnings": [
+        "agimaestro context set runs in the sandbox: context check and every UI flow start the repository's own code inside it."
+      ],
+      "preview_token": "tok_20261216T000000Z_ctxs000000000001",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    },
+    "context.remove": {
+      "family": "context.remove",
+      "class": "offmachine",
+      "critical": true,
+      "title": "Remove the runtime context of alpha",
+      "items": [
+        {
+          "kind": "context",
+          "id": "alpha",
+          "label": "Runtime context of alpha",
+          "detail": "image python:3.12-slim, argv python -m http.server 8000, port 8000",
+          "before": "ready",
+          "after": "removed"
+        },
+        {
+          "kind": "effect",
+          "id": "ui_flows",
+          "label": "UI flows and runtime checks",
+          "detail": "UI-RUNTIME flows and context check stop running until a context is declared again",
+          "before": "available",
+          "after": "unavailable"
+        }
+      ],
+      "warnings": [
+        "Removing the context stops every UI flow and runtime check of this project until a new context is declared."
+      ],
+      "preview_token": "tok_20261216T000000Z_ctxr000000000002",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    },
+    "context.check": {
+      "family": "context.check",
+      "class": "offmachine",
+      "critical": true,
+      "title": "Try the application of alpha in the sandbox",
+      "items": [
+        {
+          "kind": "image",
+          "id": "python:3.12-slim",
+          "label": "Sandbox image python:3.12-slim",
+          "detail": "pinned digest sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+          "before": null,
+          "after": "start"
+        },
+        {
+          "kind": "command",
+          "id": "argv",
+          "label": "Start command",
+          "detail": "python -m http.server 8000",
+          "before": null,
+          "after": "run in the sandbox"
+        },
+        {
+          "kind": "network",
+          "id": "network",
+          "label": "Network mode",
+          "detail": "internal, gateway mode isolated",
+          "before": null,
+          "after": "internal"
+        },
+        {
+          "kind": "limits",
+          "id": "caps",
+          "label": "Resource limits",
+          "detail": "4 CPU, 4096 MB memory, 120s to become ready",
+          "before": null,
+          "after": "4 CPU / 4096 MB"
+        },
+        {
+          "kind": "job",
+          "id": "JOB-20261216T000000Z-ctxcheck",
+          "label": "Engine job",
+          "detail": "the check runs as an Engine job and prints its log templates",
+          "before": null,
+          "after": "queued"
+        }
+      ],
+      "warnings": [
+        "The repository's own code runs inside the container sandbox; the check tears everything down afterwards."
+      ],
+      "preview_token": "tok_20261216T000000Z_ctxc000000000003",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    },
+    "runtime.add": {
+      "family": "runtime.add",
+      "class": "offmachine",
+      "critical": true,
+      "title": "Add a log source to alpha",
+      "items": [
+        {
+          "kind": "source",
+          "id": "command:tail -n 200 /var/log/alpha/app.log",
+          "label": "Command source",
+          "detail": "tail -n 200 /var/log/alpha/app.log",
+          "before": null,
+          "after": "configured",
+          "runs_on_host": true
+        },
+        {
+          "kind": "effect",
+          "id": "pull",
+          "label": "When it is read",
+          "detail": "with every audit of this project and when you pull now, never continuously",
+          "before": null,
+          "after": "on demand"
+        }
+      ],
+      "warnings": [
+        "This command runs on your computer at every pull, as your user, not in the sandbox."
+      ],
+      "preview_token": "tok_20261216T000000Z_rtad000000000004",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    },
+    "runtime.remove": {
+      "family": "runtime.remove",
+      "class": "offmachine",
+      "critical": true,
+      "title": "Remove a log source from alpha",
+      "items": [
+        {
+          "kind": "source",
+          "id": "2",
+          "label": "command:tail -n 200 /var/log/alpha/app.log",
+          "detail": "the stored signatures of this source stay until retention prunes them",
+          "before": "configured",
+          "after": "removed"
+        }
+      ],
+      "warnings": [],
+      "preview_token": "tok_20261216T000000Z_rtrm000000000005",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    },
+    "runtime.exposure": {
+      "family": "runtime.exposure",
+      "class": "offmachine",
+      "critical": true,
+      "title": "Change the model exposure of alpha",
+      "items": [
+        {
+          "kind": "setting",
+          "id": "runtime_exposure",
+          "label": "Model exposure",
+          "detail": "local: only a candidate whose backend is verified loopback receives the scrubbed templates",
+          "before": "none",
+          "after": "local"
+        },
+        {
+          "kind": "backend",
+          "id": "ollama",
+          "label": "Backends that would receive scrubbed templates",
+          "detail": "Ollama (loopback)",
+          "before": null,
+          "after": "Ollama"
+        }
+      ],
+      "warnings": [
+        "Scrubbed log templates leave the program for the listed backends; raw log lines never do."
+      ],
+      "preview_token": "tok_20261216T000000Z_rtex000000000006",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    },
+    "bench.run": {
+      "family": "bench.run",
+      "class": "offmachine",
+      "critical": true,
+      "title": "Measure the benchmarks of alpha",
+      "items": [
+        {
+          "kind": "benchmark",
+          "id": "parse_orders",
+          "label": "parse_orders",
+          "detail": "pytest bench/test_orders.py --benchmark-json -",
+          "before": null,
+          "after": "measure"
+        },
+        {
+          "kind": "image",
+          "id": "python:3.12-slim",
+          "label": "Sandbox image python:3.12-slim",
+          "detail": "pinned digest sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+          "before": null,
+          "after": "start"
+        },
+        {
+          "kind": "limits",
+          "id": "caps",
+          "label": "Resource limits",
+          "detail": "4 CPU, 4096 MB memory, 120s timeout",
+          "before": null,
+          "after": "4 CPU / 4096 MB"
+        },
+        {
+          "kind": "job",
+          "id": "JOB-20261216T000000Z-benchrun",
+          "label": "Engine job",
+          "detail": "the measurement runs as an Engine job",
+          "before": null,
+          "after": "queued"
+        }
+      ],
+      "warnings": [
+        "The repository's own code runs inside the container sandbox for the whole measurement."
+      ],
+      "preview_token": "tok_20261216T000000Z_benr000000000007",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    }
+  }
+}

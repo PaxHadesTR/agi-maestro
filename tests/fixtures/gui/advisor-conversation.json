@@ -1,0 +1,49 @@
+{
+  "id": "conv-20261212T100000Z-a1b2c3d4",
+  "title": "Alpha audit summary",
+  "created_at": "2026-12-12T10:00:00+00:00",
+  "updated_at": "2026-12-12T10:04:12+00:00",
+  "turn_count": 2,
+  "turns": [
+    {
+      "turn_id": "turn-20261212T100005Z-0001",
+      "created_at": "2026-12-12T10:00:05+00:00",
+      "question": "Summarize the latest findings for alpha.",
+      "answer": "Alpha has 3 confirmed findings in the latest audit run.",
+      "status": "OK",
+      "tool_calls": [
+        {
+          "name": "agimaestro_list_findings"
+        },
+        {
+          "name": "agimaestro_get_status"
+        }
+      ],
+      "screen": {
+        "route": "/ui/projects/alpha",
+        "project_key": "alpha",
+        "run_id": null,
+        "finding_id": null,
+        "job_id": null
+      },
+      "error": null,
+      "error_code": null,
+      "continuation_of": null
+    },
+    {
+      "turn_id": "turn-20261212T100350Z-0002",
+      "created_at": "2026-12-12T10:03:50+00:00",
+      "question": "Check the stuck job.",
+      "answer": "",
+      "status": "STOPPED",
+      "tool_calls": [],
+      "screen": {
+        "route": "/ui/jobs/JOB-20261212T090000Z-deadbeef",
+        "job_id": "JOB-20261212T090000Z-deadbeef"
+      },
+      "error": "Stopped by user.",
+      "error_code": "stopped",
+      "continuation_of": "perm-20261212T100200Z-0003"
+    }
+  ]
+}

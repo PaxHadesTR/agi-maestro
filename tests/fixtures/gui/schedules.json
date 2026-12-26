@@ -1,0 +1,33 @@
+{
+  "schedules": [
+    {
+      "schedule_id": "audit:alpha",
+      "kind": "audit",
+      "project_key": "alpha",
+      "cron": "0 4 * * 1",
+      "description": "Every Monday at 04:00",
+      "enabled": true,
+      "catch_up": true,
+      "user_owned": false,
+      "next_run_at": "2026-12-14T04:00:00.000000+00:00",
+      "last_run_at": "2026-12-07T04:00:00.000000+00:00",
+      "last_job_id": "JOB-20261207T040000Z-11223344",
+      "last_job_state": "SUCCEEDED"
+    },
+    {
+      "schedule_id": "maintenance",
+      "kind": "maintenance",
+      "project_key": null,
+      "cron": "15 3 * * *",
+      "description": "Every day at 03:15",
+      "enabled": true,
+      "catch_up": true,
+      "user_owned": false,
+      "next_run_at": "2026-12-13T03:15:00.000000+00:00",
+      "last_run_at": "2026-12-12T03:15:00.000000+00:00",
+      "last_job_id": "JOB-20261212T031500Z-aabbccdd",
+      "last_job_state": "SUCCEEDED"
+    }
+  ],
+  "count": 2
+}

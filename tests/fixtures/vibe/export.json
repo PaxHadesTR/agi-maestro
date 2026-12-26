@@ -1,0 +1,160 @@
+{
+  "outcome": "finished",
+  "stop_reason": null,
+  "error": null,
+  "session_id": "e35847b4-eb38-e5a9-b534-1232aed11769",
+  "usage": {
+    "input_tokens": 23222,
+    "output_tokens": 232,
+    "cached_input_tokens": 16512,
+    "total_tokens": 23454
+  },
+  "cost_usd": 0.002406984,
+  "steps": 3,
+  "config": {
+    "active_model": "deepseek-v4-flash",
+    "models": {
+      "mistral-medium-3.5": {
+        "name": "mistral-vibe-cli-latest",
+        "provider": "mistral",
+        "alias": "mistral-medium-3.5",
+        "display_name": "Mistral Medium 3.5",
+        "temperature": 1.0,
+        "top_p": null,
+        "max_output_tokens": null,
+        "input_price": 1.5,
+        "output_price": 7.5,
+        "cached_input_price": 0.15,
+        "thinking": "high",
+        "thinking_levels": [
+          "off",
+          "high"
+        ],
+        "supports_images": true,
+        "max_context_length": 262144,
+        "auto_compact_threshold": null
+      },
+      "mistral-large-4-0-3": {
+        "name": "mistral-large-4-0",
+        "provider": "mistral",
+        "alias": "mistral-large-4-0-3",
+        "display_name": "Mistral Large 4",
+        "temperature": 1.0,
+        "top_p": null,
+        "max_output_tokens": null,
+        "input_price": 0.0,
+        "output_price": 0.0,
+        "cached_input_price": null,
+        "thinking": "high",
+        "thinking_levels": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "supports_images": true,
+        "max_context_length": null,
+        "auto_compact_threshold": 400000
+      },
+      "glm-5-3": {
+        "name": "zai-glm-5-3",
+        "provider": "mistral",
+        "alias": "glm-5-3",
+        "display_name": "GLM-5.3 (Mistral Hosted)",
+        "temperature": 1.0,
+        "top_p": null,
+        "max_output_tokens": null,
+        "input_price": 1.4,
+        "output_price": 4.4,
+        "cached_input_price": 0.26,
+        "thinking": "high",
+        "thinking_levels": [
+          "low",
+          "high",
+          "max"
+        ],
+        "supports_images": false,
+        "max_context_length": null,
+        "auto_compact_threshold": 400000
+      },
+      "zai-glm-5-3-flash": {
+        "name": "zai-glm-5-3-flash",
+        "provider": "mistral",
+        "alias": "zai-glm-5-3-flash",
+        "display_name": "GLM-5.3 Flash (Mistral Hosted)",
+        "temperature": 1.0,
+        "top_p": null,
+        "max_output_tokens": null,
+        "input_price": 0.0,
+        "output_price": 0.0,
+        "cached_input_price": null,
+        "thinking": "high",
+        "thinking_levels": [
+          "low",
+          "high",
+          "max"
+        ],
+        "supports_images": true,
+        "max_context_length": 1048576,
+        "auto_compact_threshold": 400000
+      },
+      "deepseek-v4-flash": {
+        "name": "deepseek-v4-1-flash-1017",
+        "provider": "mistral",
+        "alias": "deepseek-v4-flash",
+        "display_name": "DeepSeek V4.1 Flash 1017 (Mistral Hosted)",
+        "temperature": 0.2,
+        "top_p": null,
+        "max_output_tokens": 128000,
+        "input_price": 0.3,
+        "output_price": 1.2,
+        "cached_input_price": 0.007,
+        "thinking": "high",
+        "thinking_levels": [
+          "off",
+          "low",
+          "medium",
+          "high",
+          "max"
+        ],
+        "supports_images": true,
+        "max_context_length": 1000000,
+        "auto_compact_threshold": 900000
+      },
+      "deepseek-v4-flash-max": {
+        "name": "deepseek-v4-1-flash-1017",
+        "provider": "mistral",
+        "alias": "deepseek-v4-flash-max",
+        "display_name": "DeepSeek V4.1 Flash 1017 (Mistral Hosted, max thinking)",
+        "temperature": 0.2,
+        "top_p": null,
+        "max_output_tokens": 128000,
+        "input_price": 0.3,
+        "output_price": 1.2,
+        "cached_input_price": 0.007,
+        "thinking": "max",
+        "thinking_levels": [
+          "off",
+          "low",
+          "medium",
+          "high",
+          "max"
+        ],
+        "supports_images": true,
+        "max_context_length": 1000000,
+        "auto_compact_threshold": 900000
+      }
+    }
+  },
+  "schema_version": 1,
+  "vibe_version": "3.1.0",
+  "journal_dir": "session",
+  "started_at": "2026-11-27T13:57:15.911691Z",
+  "ended_at": "2026-11-27T13:57:28.804503Z",
+  "limits": {
+    "max_turns": 5,
+    "max_price": 0.2,
+    "max_tokens": null,
+    "time_limit_s": 300.0
+  },
+  "exit_code": 0
+}

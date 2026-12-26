@@ -1,0 +1,89 @@
+{
+  "runtime": {
+    "available": true,
+    "command": ["docker"],
+    "server_version": "27.3.1",
+    "translate_paths": false
+  },
+  "tools": [
+    {
+      "name": "gitleaks",
+      "version": "8.30.1",
+      "pinned_version": "8.30.1",
+      "image": "ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f",
+      "image_present": true,
+      "holder": "ok",
+      "holder_name": "agimaestro-keep-gitleaks",
+      "binary": "gitleaks",
+      "path_available": false,
+      "mode": "container",
+      "reason": "",
+      "optional": false,
+      "container_only": false,
+      "approx_size_mb": null,
+      "source_url": "",
+      "assets": []
+    },
+    {
+      "name": "ruff",
+      "version": "0.17.6",
+      "pinned_version": "0.17.6",
+      "image": "ghcr.io/astral-sh/ruff:0.17.6@sha256:2671e9bf3e50c24a88e731f209f9bf01c0360da6857ae36bca680b222efc3528",
+      "image_present": false,
+      "holder": "missing",
+      "holder_name": "agimaestro-keep-ruff",
+      "binary": "ruff",
+      "path_available": true,
+      "mode": "path",
+      "reason": "",
+      "optional": false,
+      "container_only": false,
+      "approx_size_mb": null,
+      "source_url": "",
+      "assets": []
+    },
+    {
+      "name": "playwright",
+      "version": "",
+      "pinned_version": "1.65.3",
+      "image": "mcr.microsoft.com/playwright/python:v1.65.3-noble@sha256:480ed4660a817474a498c4d4f8cd58871a6d4354e57aa048d8ed53c3f2cc17f6",
+      "image_present": false,
+      "holder": "missing",
+      "holder_name": "agimaestro-keep-playwright",
+      "binary": "python",
+      "path_available": false,
+      "mode": "not available",
+      "reason": "playwright runs only in its pinned image, which is not present locally",
+      "optional": true,
+      "container_only": true,
+      "approx_size_mb": 1050,
+      "source_url": "https://mcr.microsoft.com/en-us/artifact/mar/playwright/python",
+      "assets": [
+        {
+          "name": "axe-core",
+          "version": "4.14.1",
+          "url": "https://registry.npmjs.org/axe-core/-/axe-core-4.14.1.tgz",
+          "sha256": "e6b0ce02b84d892e2e33e403485e7f3d6c29e2be6df65daf44d89ba564139745",
+          "kind": "file",
+          "member": "package/axe.min.js",
+          "member_sha256": "29348999450cdf2849a8e70b7912fc2da85a849da39c0d0d5394f51d4a9ed95c",
+          "platform": "",
+          "present": true,
+          "reason": ""
+        },
+        {
+          "name": "playwright",
+          "version": "1.65.3",
+          "url": "https://files.pythonhosted.org/packages/83/c3/a8f0cdfb74f3f003cef75d542043a051927ba13d9d32d1d4852601bff53e/playwright-1.65.3-py3-none-manylinux1_x86_64.whl",
+          "sha256": "e1615b0858acfc20ca2b81bfdb74a0792a5e614889f296300d222446a55a77bf",
+          "kind": "wheel",
+          "member": "",
+          "member_sha256": "",
+          "platform": "linux/amd64",
+          "present": false,
+          "reason": "the pinned asset playwright 1.65.3 is missing; run `agimaestro tools pull --tool playwright`"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "alerts": [
+    {
+      "id": "job_failed:JOB-20261212T090000Z-deadbeef",
+      "code": "job_failed",
+      "severity": "error",
+      "subject": {
+        "kind": "job",
+        "id": "JOB-20261212T090000Z-deadbeef",
+        "label": "audit · alpha"
+      },
+      "since": "2026-12-12T09:14:00+00:00",
+      "title": "Audit job failed for alpha",
+      "detail": "WORKER_EXCEPTION: verifier timed out while checking F-0001",
+      "remedy": {
+        "text": "Inspect the job log and run recover-verification or re-run the audit.",
+        "command": "agimaestro jobs show JOB-20261212T090000Z-deadbeef",
+        "screen": "/ui/jobs/JOB-20261212T090000Z-deadbeef",
+        "operation": {
+          "family": "verification.recover",
+          "payload": {
+            "project_key": "alpha",
+            "run_id": "RUN-20261212T090000Z",
+            "action": "requeue"
+          },
+          "label": "Requeue verification"
+        }
+      },
+      "params": {
+        "job_id": "JOB-20261212T090000Z-deadbeef",
+        "kind": "audit",
+        "project_key": "alpha",
+        "reason": "WORKER_EXCEPTION"
+      },
+      "dismissed": false
+    },
+    {
+      "id": "report_waiting:RUN-20261208T090000Z",
+      "code": "report_waiting",
+      "severity": "warning",
+      "subject": {
+        "kind": "run",
+        "id": "RUN-20261208T090000Z",
+        "label": "alpha · RUN-20261208T090000Z"
+      },
+      "since": "2026-12-08T09:10:00+00:00",
+      "title": "Verified report waiting for review on alpha",
+      "detail": "Run RUN-20261208T090000Z has been READY_FOR_REVIEW for 4 days.",
+      "remedy": {
+        "text": "Review the report and record decisions on its findings; scheduled audits are skipped while it waits.",
+        "command": null,
+        "screen": "/ui/runs/RUN-20261208T090000Z",
+        "operation": null
+      },
+      "params": {
+        "run_id": "RUN-20261208T090000Z",
+        "project_key": "alpha",
+        "days": 4
+      },
+      "dismissed": false
+    },
+    {
+      "id": "quota_low:codex",
+      "code": "quota_low",
+      "severity": "warning",
+      "subject": {
+        "kind": "pool",
+        "id": "codex",
+        "label": "codex"
+      },
+      "since": "2026-12-12T09:50:00+00:00",
+      "title": "Quota below reserve on codex",
+      "detail": "codex is at 14% remaining (reserve 20%), resets at 2026-12-12T13:00:00+00:00.",
+      "remedy": {
+        "text": "Review quota usage and reserve settings; reserved job kinds are prioritized until reset.",
+        "command": null,
+        "screen": "/ui/usage",
+        "operation": null
+      },
+      "params": {
+        "pool": "codex",
+        "provider": "openai",
+        "via": "codex",
+        "percent_left": 14,
+        "reserve_percent": 20,
+        "reset_at": "2026-12-12T13:00:00+00:00"
+      },
+      "dismissed": false
+    },
+    {
+      "id": "quota_unreadable:Mistral API",
+      "code": "quota_unreadable",
+      "severity": "info",
+      "subject": {
+        "kind": "pool",
+        "id": "Mistral API",
+        "label": "Mistral API"
+      },
+      "since": "2026-12-12T08:00:00+00:00",
+      "title": "Quota unreadable for Mistral API",
+      "detail": "no reader for this pool; AGI Maestro relies on per-job budget caps and provider refusals.",
+      "remedy": {
+        "text": "No action required; monitor spending on the Usage screen.",
+        "command": null,
+        "screen": "/ui/usage",
+        "operation": null
+      },
+      "params": {
+        "pool": "Mistral API",
+        "provider": "mistral",
+        "via": "vibe",
+        "reason": "no reader for this pool"
+      },
+      "dismissed": true
+    }
+  ],
+  "counts": {
+    "error": 1,
+    "warning": 2,
+    "info": 1
+  },
+  "generated_at": "2026-12-12T10:00:00+00:00"
+}

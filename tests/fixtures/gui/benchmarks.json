@@ -1,0 +1,102 @@
+{
+  "generated_at": "2026-12-12 10:00:00",
+  "project_key": "alpha",
+  "count": 1,
+  "projects": [
+    {
+      "project_key": "alpha",
+      "repository_state": "approved",
+      "sources": {
+        "user": {
+          "path": "/data/config.toml",
+          "hash": null,
+          "state": "approved",
+          "error": null,
+          "benchmarks": 1,
+          "ui_flows": 1,
+          "refused": 0
+        },
+        "repository": {
+          "path": "/repos/alpha/.agimaestro.toml",
+          "hash": "abc123",
+          "state": "approved",
+          "error": null,
+          "benchmarks": 0,
+          "ui_flows": 0,
+          "refused": 1
+        }
+      },
+      "benchmarks": [
+        {
+          "name": "parse_orders",
+          "argv": ["pytest", "bench/test_orders.py"],
+          "parser": "pytest-benchmark",
+          "metric": "mean",
+          "unit": "ms",
+          "direction": "lower",
+          "timeout": 120,
+          "needs_app": false,
+          "source": "user",
+          "budget": {
+            "stat": "median",
+            "value": 50.0,
+            "unit": "ms"
+          }
+        }
+      ],
+      "ui_flows": [
+        {
+          "name": "checkout",
+          "start": "/cart",
+          "steps": [
+            { "click": "#pay" },
+            { "expect_status": 200 }
+          ],
+          "timeout": 60,
+          "source": "user"
+        }
+      ],
+      "refused": [
+        {
+          "source": "repository",
+          "kind": "benchmark",
+          "index": 1,
+          "name": "bad_bench",
+          "reason": "timeout out of range"
+        }
+      ],
+      "measurements": [
+        {
+          "measurement_id": "m-001",
+          "run_id": "RUN-20261212T090000Z",
+          "finding_id": null,
+          "project_key": "alpha",
+          "name": "parse_orders",
+          "metric": "mean",
+          "unit": "ms",
+          "direction": "lower",
+          "argv_sha256": "aaa111",
+          "base_commit": "01234567",
+          "head_commit": "89abcdef",
+          "seed": 42,
+          "base_samples": [20.1, 20.4],
+          "head_samples": [19.8, 20.0],
+          "head_raw": [19.8, 20.0],
+          "base_median": 20.25,
+          "head_median": 19.9,
+          "ratio_median": 0.9827,
+          "ratio_mad": 0.005,
+          "budget": {
+            "stat": "median",
+            "value": 50.0,
+            "unit": "ms"
+          },
+          "status": "pass",
+          "reason": null,
+          "exclusive": true,
+          "created_at": "2026-12-12 09:05:00"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "requests": [
+    {
+      "request_id": "perm-20261212T100700Z-0002",
+      "turn_id": "turn-20261212T100350Z-0002",
+      "session_id": "sess-20261212T095500Z-7f3a",
+      "tool_name": "Edit",
+      "summary": "Edit src/agi_maestro/ui/api.js:\n  replace:\nconst body = { message, screen: screen || null };\n  with:\nconst body = { message, screen: screen || null, password: null };",
+      "input": {
+        "file_path": "src/agi_maestro/ui/api.js",
+        "new_string": "const body = { message, screen: screen || null, password: null };",
+        "old_string": "const body = { message, screen: screen || null };"
+      },
+      "nonce": "n-2b7a9c0d31",
+      "status": "waiting",
+      "scope": null,
+      "answered_by": null,
+      "created_at": "2026-12-12T10:07:00+00:00",
+      "answered_at": null,
+      "expires_at": "",
+      "turn_ended_at": null,
+      "continuation_turn_id": null,
+      "consumed_at": null,
+      "locked_reason": null,
+      "wait_started_at": null,
+      "wait_ended_at": null
+    },
+    {
+      "request_id": "perm-20261212T100600Z-0001",
+      "turn_id": "turn-20261212T100350Z-0002",
+      "session_id": "sess-20261212T095500Z-7f3a",
+      "tool_name": "Bash",
+      "summary": "Run: npm run lint -- --fix\nnpm run build",
+      "input": {
+        "command": "npm run lint -- --fix\nnpm run build"
+      },
+      "nonce": "n-8f2c1d4e6a",
+      "status": "allowed",
+      "scope": "once",
+      "answered_by": "owner",
+      "created_at": "2026-12-12T10:06:00+00:00",
+      "answered_at": "2026-12-12T10:08:00+00:00",
+      "expires_at": "",
+      "turn_ended_at": null,
+      "continuation_turn_id": null,
+      "consumed_at": null,
+      "locked_reason": null,
+      "wait_started_at": null,
+      "wait_ended_at": null
+    },
+    {
+      "request_id": "perm-20261212T100200Z-0003",
+      "turn_id": "turn-20261212T100005Z-0001",
+      "session_id": "sess-20261212T095500Z-7f3a",
+      "tool_name": "Bash",
+      "summary": "Run: git status --short",
+      "input": {
+        "command": "git status --short"
+      },
+      "nonce": "n-5e1f0a8b22",
+      "status": "allowed",
+      "scope": "turn",
+      "answered_by": "owner",
+      "created_at": "2026-12-12T10:02:00+00:00",
+      "answered_at": "2026-12-12T10:03:00+00:00",
+      "expires_at": "",
+      "turn_ended_at": null,
+      "continuation_turn_id": null,
+      "consumed_at": null,
+      "locked_reason": null,
+      "wait_started_at": null,
+      "wait_ended_at": null
+    }
+  ],
+  "count": 3
+}

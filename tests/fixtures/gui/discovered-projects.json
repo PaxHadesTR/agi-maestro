@@ -1,0 +1,26 @@
+{
+  "projects": [
+    {
+      "project_id": "p-1",
+      "name": "Alpha",
+      "folders": [
+        "/repos/alpha"
+      ],
+      "config_file": "/home/me/.gemini/config/projects/p-1.json",
+      "registered": true,
+      "project_key": "alpha"
+    },
+    {
+      "project_id": "p-2",
+      "name": "Beta",
+      "folders": [
+        "/repos/beta",
+        "/repos/beta-tools"
+      ],
+      "config_file": "/home/me/.gemini/config/projects/p-2.json",
+      "registered": false,
+      "project_key": null
+    }
+  ],
+  "count": 2
+}

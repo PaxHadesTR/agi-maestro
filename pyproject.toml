@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agi-maestro"
+version = "1.0.0"
+description = "AGI Maestro (Agent-Governed Inspection): a standalone, agent-agnostic code auditor"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = []
+authors = [{ name = "PaxHadesTR" }]
+keywords = ["code audit", "ai agents", "static analysis", "mcp", "security"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Security",
+]
+
+[project.urls]
+Homepage = "https://github.com/PaxHadesTR/agi-maestro"
+Source = "https://github.com/PaxHadesTR/agi-maestro"
+Issues = "https://github.com/PaxHadesTR/agi-maestro/issues"
+Documentation = "https://github.com/PaxHadesTR/agi-maestro/tree/main/docs"
+
+[project.scripts]
+agimaestro = "agi_maestro.cli:run"
+
+[tool.setuptools]
+include-package-data = false  # the data files are the list below, and nothing else
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["agi_maestro", "agi_maestro.*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+agi_maestro = ["prompts/**/*", "probe_fixtures/**/*", "audit_catalog/**/*", "ui/**/*", "ui_common_passwords.txt"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

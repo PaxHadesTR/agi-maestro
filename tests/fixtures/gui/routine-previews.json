@@ -1,0 +1,111 @@
+{
+  "previews": {
+    "runtime.pull": {
+      "family": "runtime.pull",
+      "class": "routine",
+      "critical": false,
+      "title": "Pull the logs of alpha now",
+      "items": [
+        {
+          "kind": "source",
+          "id": "1",
+          "label": "docker:alpha-web",
+          "detail": "reads a bounded window of the container's logs",
+          "before": "2026-12-12 09:05:00",
+          "after": "now"
+        },
+        {
+          "kind": "source",
+          "id": "2",
+          "label": "command:tail -n 200 /var/log/alpha/app.log",
+          "detail": "tail -n 200 /var/log/alpha/app.log",
+          "before": "never",
+          "after": "now",
+          "runs_on_host": true
+        }
+      ],
+      "warnings": [
+        "A command source runs on this computer at every pull; raw log lines are never written to disk."
+      ],
+      "preview_token": "tok_20261216T000000Z_rtpl000000000008",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    },
+    "schedule.run_all": {
+      "family": "schedule.run_all",
+      "class": "routine",
+      "critical": false,
+      "title": "Run every schedule now",
+      "items": [
+        {
+          "kind": "schedule",
+          "id": "alpha-weekly",
+          "label": "alpha-weekly",
+          "detail": "cron 0 4 * * 1, next run 2026-12-21 04:00:00",
+          "before": "waiting",
+          "after": "queued now"
+        },
+        {
+          "kind": "schedule",
+          "id": "beta-nightly",
+          "label": "beta-nightly",
+          "detail": "cron 0 2 * * *, next run 2026-12-17 02:00:00",
+          "before": "waiting",
+          "after": "queued now"
+        }
+      ],
+      "warnings": [
+        "Each enabled schedule enqueues its audit now; the schedules' own next occurrences are not moved."
+      ],
+      "preview_token": "tok_20261216T000000Z_schr000000000009",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    },
+    "maintenance.recover": {
+      "family": "maintenance.recover",
+      "class": "routine",
+      "critical": false,
+      "title": "Run recovery",
+      "items": [
+        {
+          "kind": "recovery",
+          "id": "verification",
+          "label": "Verification recovery",
+          "detail": "requeues the verification runs whose worker is gone",
+          "before": "1 parked",
+          "after": "requeued"
+        },
+        {
+          "kind": "recovery",
+          "id": "jobs",
+          "label": "Job recovery",
+          "detail": "closes the jobs whose process is gone and releases their leases",
+          "before": "0 lost",
+          "after": "closed"
+        }
+      ],
+      "warnings": [],
+      "preview_token": "tok_20261216T000000Z_recv000000000010",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    },
+    "maintenance.verify_backup": {
+      "family": "maintenance.verify_backup",
+      "class": "routine",
+      "critical": false,
+      "title": "Verify the newest backup",
+      "items": [
+        {
+          "kind": "backup",
+          "id": "20261212T070000Z",
+          "label": "backups/database/20261212T070000Z.db",
+          "detail": "the newest backup in the data directory's backups folder",
+          "before": "unverified",
+          "after": "verified"
+        }
+      ],
+      "warnings": [
+        "Only a backup inside the data directory's backups folder is verified; a path outside it is refused."
+      ],
+      "preview_token": "tok_20261216T000000Z_vbak000000000011",
+      "expires_at": "2026-12-16T00:10:00+00:00"
+    }
+  }
+}

@@ -1,0 +1,996 @@
+{
+  "groups": [
+    {
+      "table": "engine",
+      "label": "Engine",
+      "kind": "keys",
+      "settings": [
+        {
+          "key": "engine.max_jobs",
+          "value": 3,
+          "default": 2,
+          "source": "config",
+          "reason": "Two of the last five passes ended at the limit.",
+          "set_at": "2026-12-23T10:00:00.000000Z",
+          "type": "integer",
+          "applies": "engine_restart",
+          "minimum": 1,
+          "maximum": 8,
+          "description": "Maximum number of concurrent Engine worker jobs."
+        },
+        {
+          "key": "engine.max_quota_parks",
+          "value": 8,
+          "default": 8,
+          "source": "default",
+          "type": "integer",
+          "applies": "next_job",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Maximum times a job parks waiting for quota before needing attention."
+        },
+        {
+          "key": "engine.api",
+          "value": true,
+          "default": true,
+          "source": "default",
+          "type": "boolean",
+          "applies": "engine_restart",
+          "description": "Enable the local loopback HTTP API and web GUI."
+        }
+      ]
+    },
+    {
+      "table": "audit",
+      "label": "Audit",
+      "kind": "keys",
+      "settings": [
+        {
+          "key": "audit.default_profile",
+          "value": "standard",
+          "default": "standard",
+          "source": "default",
+          "type": "choice",
+          "applies": "next_job",
+          "choices": [
+            "quick-pr",
+            "standard",
+            "security-deep",
+            "pre-release"
+          ],
+          "description": "Default audit profile used when a project does not override it."
+        },
+        {
+          "key": "audit.max_advisories",
+          "value": 10,
+          "default": 10,
+          "source": "default",
+          "type": "integer",
+          "applies": "next_job",
+          "minimum": 0,
+          "description": "Maximum E4 advisory entries kept per audit report."
+        }
+      ]
+    },
+    {
+      "table": "learning",
+      "label": "Learning",
+      "kind": "keys",
+      "settings": [
+        {
+          "key": "learning.auto_suppress",
+          "value": true,
+          "default": true,
+          "source": "default",
+          "type": "boolean",
+          "applies": "next_job",
+          "description": "Automatically form suppression rules from repeated dismissal decisions."
+        }
+      ]
+    },
+    {
+      "table": "notifications",
+      "label": "Notifications",
+      "kind": "keys",
+      "settings": [
+        {
+          "key": "notifications.desktop",
+          "value": true,
+          "default": true,
+          "source": "default",
+          "type": "boolean",
+          "applies": "next_job",
+          "description": "Send local desktop notifications."
+        },
+        {
+          "key": "notifications.webhook",
+          "value": false,
+          "default": false,
+          "source": "default",
+          "type": "boolean",
+          "applies": "next_job",
+          "description": "Deliver events to the configured webhook endpoint."
+        },
+        {
+          "key": "notifications.min_severity",
+          "value": "warning",
+          "default": "info",
+          "source": "config",
+          "type": "choice",
+          "applies": "next_job",
+          "choices": [
+            "info",
+            "warning",
+            "error"
+          ],
+          "description": "Minimum severity delivered to notification channels."
+        }
+      ]
+    },
+    {
+      "table": "maintenance",
+      "label": "Maintenance",
+      "kind": "keys",
+      "settings": [
+        {
+          "key": "maintenance.osv_refresh",
+          "value": true,
+          "default": true,
+          "source": "default",
+          "type": "boolean",
+          "applies": "next_job",
+          "description": "Refresh local OSV advisory caches during daily maintenance."
+        },
+        {
+          "key": "maintenance.tools_check",
+          "value": true,
+          "default": true,
+          "source": "default",
+          "type": "boolean",
+          "applies": "next_job",
+          "description": "Check pinned container images during daily maintenance."
+        }
+      ]
+    },
+    {
+      "table": "runtime",
+      "label": "Runtime",
+      "kind": "keys",
+      "settings": [
+        {
+          "key": "runtime.keep_samples",
+          "value": false,
+          "default": false,
+          "source": "default",
+          "type": "boolean",
+          "applies": "next_job",
+          "description": "Retain raw runtime log samples alongside normalized signatures."
+        },
+        {
+          "key": "runtime.gone_after_days",
+          "value": 7,
+          "default": 7,
+          "source": "default",
+          "type": "integer",
+          "applies": "next_job",
+          "minimum": 1,
+          "maximum": 365,
+          "description": "Days of silence before a watched runtime signature is considered gone."
+        },
+        {
+          "key": "runtime.watch_max_days",
+          "value": 60,
+          "default": 60,
+          "source": "default",
+          "type": "integer",
+          "applies": "next_job",
+          "minimum": 1,
+          "maximum": 365,
+          "description": "Maximum duration of an after-deploy runtime watch."
+        }
+      ]
+    },
+    {
+      "table": "retention",
+      "label": "Retention",
+      "kind": "keys",
+      "settings": [
+        {
+          "key": "retention.reports_per_project",
+          "value": 20,
+          "default": 20,
+          "source": "default",
+          "type": "integer",
+          "applies": "next_job",
+          "minimum": 1,
+          "description": "Number of recent audit reports retained per project."
+        },
+        {
+          "key": "retention.log_days",
+          "value": 30,
+          "default": 30,
+          "source": "default",
+          "type": "integer",
+          "applies": "next_job",
+          "minimum": 1,
+          "description": "Days to keep job and Engine log files."
+        },
+        {
+          "key": "retention.record_days",
+          "value": 90,
+          "default": 180,
+          "source": "config",
+          "type": "integer",
+          "applies": "next_job",
+          "minimum": 1,
+          "description": "Days to keep historical usage and event records."
+        },
+        {
+          "key": "retention.backups",
+          "value": 10,
+          "default": 10,
+          "source": "default",
+          "type": "integer",
+          "applies": "next_job",
+          "minimum": 1,
+          "description": "Number of verified SQLite backups to keep."
+        },
+        {
+          "key": "retention.quarantine_days",
+          "value": 30,
+          "default": 30,
+          "source": "default",
+          "type": "integer",
+          "applies": "next_job",
+          "minimum": 1,
+          "description": "Days to retain quarantined failed repair worktrees."
+        },
+        {
+          "key": "retention.test_image_days",
+          "value": 30,
+          "default": 30,
+          "source": "default",
+          "type": "integer",
+          "applies": "next_job",
+          "minimum": 1,
+          "description": "Days to retain cached project test container images."
+        },
+        {
+          "key": "retention.runtime_signature_days",
+          "value": 30,
+          "default": 30,
+          "source": "default",
+          "type": "integer",
+          "applies": "next_job",
+          "minimum": 1,
+          "description": "Days to retain inactive runtime log signatures."
+        },
+        {
+          "key": "retention.screenshot_days",
+          "value": 30,
+          "default": 30,
+          "source": "default",
+          "type": "integer",
+          "applies": "next_job",
+          "minimum": 1,
+          "description": "Days to retain UI check screenshots."
+        }
+      ]
+    },
+    {
+      "table": "ui",
+      "label": "UI checks",
+      "kind": "keys",
+      "settings": [
+        {
+          "key": "ui.keep_screenshots",
+          "value": false,
+          "default": false,
+          "source": "default",
+          "type": "boolean",
+          "applies": "next_job",
+          "description": "Keep Playwright screenshots captured during UI checks."
+        }
+      ]
+    },
+    {
+      "table": "paths",
+      "label": "Paths",
+      "kind": "keys",
+      "settings": [
+        {
+          "key": "paths.data_dir",
+          "value": "/data/agi-maestro",
+          "default": "",
+          "source": "config",
+          "type": "path",
+          "applies": "engine_restart",
+          "description": "Directory storing the SQLite database, reports, logs, and backups."
+        }
+      ]
+    },
+    {
+      "table": "policy",
+      "label": "Model policy",
+      "kind": "keys",
+      "settings": [
+        {
+          "key": "policy.never_worker",
+          "value": [
+            "claude"
+          ],
+          "default": [],
+          "source": "config",
+          "type": "string_list",
+          "applies": "next_job",
+          "description": "Backends excluded from regular worker jobs and reserved for escalation."
+        },
+        {
+          "key": "policy.max_cost_per_audit_usd",
+          "value": 2.5,
+          "default": 5.0,
+          "source": "config",
+          "type": "number",
+          "applies": "next_job",
+          "minimum": 0.1,
+          "maximum": 100.0,
+          "description": "Soft cost cap in USD per audit run."
+        }
+      ]
+    },
+    {
+      "table": "advisor",
+      "label": "Advisor",
+      "kind": "keys",
+      "settings": [
+        {
+          "key": "advisor.backend",
+          "value": "claude",
+          "default": null,
+          "source": "config",
+          "type": "choice",
+          "applies": "next_job",
+          "description": "The AI tool that is the advisor; the `advisor set` command writes it.",
+          "choices": [
+            "agy",
+            "vibe",
+            "codex",
+            "ollama",
+            "claude"
+          ]
+        },
+        {
+          "key": "advisor.model",
+          "value": "claude-sonnet-4-6",
+          "default": null,
+          "source": "config",
+          "type": "string",
+          "applies": "next_job",
+          "description": "The advisor's model alias, or empty to let its CLI choose."
+        },
+        {
+          "key": "advisor.weekly_report",
+          "value": true,
+          "default": true,
+          "source": "default",
+          "type": "boolean",
+          "applies": "next_job",
+          "description": "Whether the weekly job asks the advisor for a report; empty means on."
+        },
+        {
+          "key": "advisor.permission_mode",
+          "value": "manual",
+          "default": "read",
+          "source": "config",
+          "type": "choice",
+          "applies": "next_job",
+          "description": "What the GUI's advisor may do on this computer: read (only reads), manual (asks for every action), auto (asks only for locked actions) or full (never asks). Only the modes the installed tool supports are offered; read is the default. In auto, a command's text is matched, not its effects.",
+          "choices": [
+            "read",
+            "manual",
+            "auto",
+            "full"
+          ]
+        },
+        {
+          "key": "advisor.card_expiry",
+          "value": "never",
+          "default": "never",
+          "source": "default",
+          "type": "choice",
+          "applies": "next_job",
+          "description": "How long a permission card waits for the owner before it closes expired: 10m, 1h, 24h or never. The default is never, so a card waits until the owner answers it.",
+          "choices": [
+            "10m",
+            "1h",
+            "24h",
+            "never"
+          ]
+        },
+        {
+          "key": "advisor.workspace",
+          "value": [
+            "/repos/alpha"
+          ],
+          "default": [],
+          "source": "config",
+          "type": "string_list",
+          "applies": "next_job",
+          "description": "The folders the advisor may work in, in every mode but Read: absolute paths that exist, never the data directory or a folder inside it, a filesystem root or the home folder itself."
+        }
+      ],
+      "permission": {
+        "permission_mode": "manual",
+        "workspace": [
+          "/repos/alpha"
+        ],
+        "permission_modes_offered": [
+          "read",
+          "manual",
+          "auto",
+          "full"
+        ],
+        "warnings": {
+          "manual": "advisor.modeWarning.manual",
+          "auto": "advisor.modeWarning.auto",
+          "full": "advisor.modeWarning.full"
+        },
+        "card_expiry": "never",
+        "card_expiry_choices": [
+          "10m",
+          "1h",
+          "24h",
+          "never"
+        ],
+        "migrated_from": null
+      }
+    },
+    {
+      "table": "embeddings",
+      "label": "Embeddings",
+      "kind": "keys",
+      "settings": [
+        {
+          "key": "embeddings.endpoint",
+          "value": "http://127.0.0.1:11434",
+          "default": "http://127.0.0.1:11434",
+          "source": "default",
+          "type": "url",
+          "applies": "next_job",
+          "description": "Local embedding endpoint URL."
+        }
+      ]
+    },
+    {
+      "table": "rubrics",
+      "label": "Rubrics",
+      "kind": "list",
+      "items": [
+        {
+          "id": "AUTH-TENANT",
+          "title": "Enforce tenant scoping on DB queries",
+          "category": "SECURITY",
+          "severity": "HIGH",
+          "projects": [
+            "alpha"
+          ]
+        }
+      ],
+      "item_schema": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Unique rubric identifier (1-64 characters)."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "Short description of the rule."
+        },
+        {
+          "name": "category",
+          "type": "choice",
+          "required": true,
+          "choices": [
+            "SECURITY",
+            "BUG",
+            "PERFORMANCE",
+            "MAINTAINABILITY"
+          ],
+          "description": "Finding category produced by this rubric."
+        },
+        {
+          "name": "severity",
+          "type": "choice",
+          "required": false,
+          "choices": [
+            "CRITICAL",
+            "HIGH",
+            "MEDIUM",
+            "LOW"
+          ],
+          "description": "Default severity for matching findings."
+        },
+        {
+          "name": "projects",
+          "type": "string_list",
+          "required": false,
+          "description": "Project keys this rubric applies to (empty for all projects)."
+        }
+      ]
+    },
+    {
+      "table": "benchmarks",
+      "label": "Benchmarks",
+      "kind": "list",
+      "items": [
+        {
+          "name": "api-latency",
+          "project": "alpha",
+          "argv": [
+            "python",
+            "-m",
+            "bench"
+          ],
+          "parser": "json",
+          "metric": "p95_ms",
+          "direction": "lower_is_better",
+          "timeout": 120
+        }
+      ],
+      "item_schema": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "Benchmark name."
+        },
+        {
+          "name": "project",
+          "type": "string",
+          "required": true,
+          "description": "Registered project key."
+        },
+        {
+          "name": "argv",
+          "type": "string_list",
+          "required": true,
+          "description": "Command arguments executed in the worktree."
+        },
+        {
+          "name": "parser",
+          "type": "choice",
+          "required": true,
+          "choices": [
+            "json",
+            "hyperfine",
+            "pytest-benchmark",
+            "regex"
+          ],
+          "description": "Output parser format."
+        },
+        {
+          "name": "metric",
+          "type": "string",
+          "required": true,
+          "description": "Measured metric name."
+        },
+        {
+          "name": "direction",
+          "type": "choice",
+          "required": false,
+          "choices": [
+            "lower_is_better",
+            "higher_is_better"
+          ],
+          "description": "Improvement direction."
+        },
+        {
+          "name": "timeout",
+          "type": "integer",
+          "required": false,
+          "description": "Timeout in seconds."
+        }
+      ]
+    },
+    {
+      "table": "ui_flows",
+      "label": "UI flows",
+      "kind": "list",
+      "items": [
+        {
+          "name": "login-smoke",
+          "project": "alpha",
+          "start": "/login",
+          "timeout": 60
+        }
+      ],
+      "item_schema": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "Flow name."
+        },
+        {
+          "name": "project",
+          "type": "string",
+          "required": true,
+          "description": "Registered project key."
+        },
+        {
+          "name": "start",
+          "type": "string",
+          "required": true,
+          "description": "Start route path."
+        },
+        {
+          "name": "timeout",
+          "type": "integer",
+          "required": false,
+          "description": "Timeout in seconds."
+        }
+      ]
+    },
+    {
+      "table": "profiles",
+      "label": "Audit profiles",
+      "kind": "map",
+      "entries": {
+        "custom-fast": {
+          "extends": "quick-pr",
+          "enable": [
+            "SEC-SECRETS"
+          ],
+          "disable": [
+            "STYLE-COMPLEXITY"
+          ]
+        }
+      },
+      "entry_schema": [
+        {
+          "name": "extends",
+          "type": "choice",
+          "required": false,
+          "choices": [
+            "quick-pr",
+            "standard",
+            "security-deep",
+            "pre-release"
+          ],
+          "description": "Built-in base profile to inherit checks from."
+        },
+        {
+          "name": "enable",
+          "type": "string_list",
+          "required": false,
+          "description": "Additional check IDs to enable."
+        },
+        {
+          "name": "disable",
+          "type": "string_list",
+          "required": false,
+          "description": "Check IDs to disable."
+        }
+      ]
+    },
+    {
+      "table": "budget",
+      "label": "Budget limits",
+      "kind": "map",
+      "entries": {
+        "audit.*": {
+          "max_requests": 40,
+          "max_tokens": 500000,
+          "max_cost_usd": 3.0
+        }
+      },
+      "entry_schema": [
+        {
+          "name": "max_requests",
+          "type": "integer",
+          "required": false,
+          "description": "Maximum requests per job in this pool."
+        },
+        {
+          "name": "max_tokens",
+          "type": "integer",
+          "required": false,
+          "description": "Maximum total tokens per job in this pool."
+        },
+        {
+          "name": "max_cost_usd",
+          "type": "number",
+          "required": false,
+          "description": "Maximum estimated USD cost per job."
+        }
+      ]
+    },
+    {
+      "table": "quota.reserve",
+      "label": "Quota reserves",
+      "kind": "map",
+      "entries": {
+        "Codex": {
+          "percent": 20,
+          "allow": [
+            "audit",
+            "verification"
+          ]
+        }
+      },
+      "entry_schema": [
+        {
+          "name": "percent",
+          "type": "integer",
+          "required": true,
+          "description": "Percentage of remaining quota reserved (1-90)."
+        },
+        {
+          "name": "allow",
+          "type": "string_list",
+          "required": false,
+          "description": "Job kinds permitted to spend from the reserve."
+        }
+      ]
+    },
+    {
+      "table": "backends",
+      "label": "Backends",
+      "kind": "map",
+      "entries": {
+        "codex": {
+          "enabled": true,
+          "executable": "/usr/bin/codex"
+        }
+      },
+      "entry_schema": [
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Allow this CLI backend to be discovered and used."
+        },
+        {
+          "name": "executable",
+          "type": "path",
+          "required": false,
+          "description": "Optional explicit executable path."
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "key": "engine.max_jobs",
+      "value": 3,
+      "default": 2,
+      "source": "config",
+      "reason": "Two of the last five passes ended at the limit.",
+      "set_at": "2026-12-23T10:00:00.000000Z",
+      "type": "integer",
+      "applies": "engine_restart",
+      "minimum": 1,
+      "maximum": 8,
+      "description": "Maximum number of concurrent Engine worker jobs."
+    },
+    {
+      "key": "engine.max_quota_parks",
+      "value": 8,
+      "default": 8,
+      "source": "default",
+      "type": "integer",
+      "applies": "next_job",
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Maximum times a job parks waiting for quota before needing attention."
+    },
+    {
+      "key": "audit.default_profile",
+      "value": "standard",
+      "default": "standard",
+      "source": "default",
+      "type": "choice",
+      "applies": "next_job",
+      "choices": [
+        "quick-pr",
+        "standard",
+        "security-deep",
+        "pre-release"
+      ],
+      "description": "Default audit profile used when a project does not override it."
+    },
+    {
+      "key": "audit.max_advisories",
+      "value": 10,
+      "default": 10,
+      "source": "default",
+      "type": "integer",
+      "applies": "next_job",
+      "minimum": 0,
+      "description": "Maximum E4 advisory entries kept per audit report."
+    },
+    {
+      "key": "learning.auto_suppress",
+      "value": true,
+      "default": true,
+      "source": "default",
+      "type": "boolean",
+      "applies": "next_job",
+      "description": "Automatically form suppression rules from repeated dismissal decisions."
+    },
+    {
+      "key": "notifications.desktop",
+      "value": true,
+      "default": true,
+      "source": "default",
+      "type": "boolean",
+      "applies": "next_job",
+      "description": "Send local desktop notifications."
+    },
+    {
+      "key": "notifications.webhook",
+      "value": false,
+      "default": false,
+      "source": "default",
+      "type": "boolean",
+      "applies": "next_job",
+      "description": "Deliver events to the configured webhook endpoint."
+    },
+    {
+      "key": "notifications.min_severity",
+      "value": "warning",
+      "default": "info",
+      "source": "config",
+      "type": "choice",
+      "applies": "next_job",
+      "choices": [
+        "info",
+        "warning",
+        "error"
+      ],
+      "description": "Minimum severity delivered to notification channels."
+    },
+    {
+      "key": "maintenance.osv_refresh",
+      "value": true,
+      "default": true,
+      "source": "default",
+      "type": "boolean",
+      "applies": "next_job",
+      "description": "Refresh local OSV advisory caches during daily maintenance."
+    },
+    {
+      "key": "maintenance.tools_check",
+      "value": true,
+      "default": true,
+      "source": "default",
+      "type": "boolean",
+      "applies": "next_job",
+      "description": "Check pinned container images during daily maintenance."
+    },
+    {
+      "key": "runtime.keep_samples",
+      "value": false,
+      "default": false,
+      "source": "default",
+      "type": "boolean",
+      "applies": "next_job",
+      "description": "Retain raw runtime log samples alongside normalized signatures."
+    },
+    {
+      "key": "runtime.gone_after_days",
+      "value": 7,
+      "default": 7,
+      "source": "default",
+      "type": "integer",
+      "applies": "next_job",
+      "minimum": 1,
+      "maximum": 365,
+      "description": "Days of silence before a watched runtime signature is considered gone."
+    },
+    {
+      "key": "runtime.watch_max_days",
+      "value": 60,
+      "default": 60,
+      "source": "default",
+      "type": "integer",
+      "applies": "next_job",
+      "minimum": 1,
+      "maximum": 365,
+      "description": "Maximum duration of an after-deploy runtime watch."
+    },
+    {
+      "key": "retention.reports_per_project",
+      "value": 20,
+      "default": 20,
+      "source": "default",
+      "type": "integer",
+      "applies": "next_job",
+      "minimum": 1,
+      "description": "Number of recent audit reports retained per project."
+    },
+    {
+      "key": "retention.log_days",
+      "value": 30,
+      "default": 30,
+      "source": "default",
+      "type": "integer",
+      "applies": "next_job",
+      "minimum": 1,
+      "description": "Days to keep job and Engine log files."
+    },
+    {
+      "key": "retention.record_days",
+      "value": 90,
+      "default": 180,
+      "source": "config",
+      "type": "integer",
+      "applies": "next_job",
+      "minimum": 1,
+      "description": "Days to keep historical usage and event records."
+    },
+    {
+      "key": "retention.backups",
+      "value": 10,
+      "default": 10,
+      "source": "default",
+      "type": "integer",
+      "applies": "next_job",
+      "minimum": 1,
+      "description": "Number of verified SQLite backups to keep."
+    },
+    {
+      "key": "retention.quarantine_days",
+      "value": 30,
+      "default": 30,
+      "source": "default",
+      "type": "integer",
+      "applies": "next_job",
+      "minimum": 1,
+      "description": "Days to retain quarantined failed repair worktrees."
+    },
+    {
+      "key": "retention.test_image_days",
+      "value": 30,
+      "default": 30,
+      "source": "default",
+      "type": "integer",
+      "applies": "next_job",
+      "minimum": 1,
+      "description": "Days to retain cached project test container images."
+    },
+    {
+      "key": "retention.runtime_signature_days",
+      "value": 30,
+      "default": 30,
+      "source": "default",
+      "type": "integer",
+      "applies": "next_job",
+      "minimum": 1,
+      "description": "Days to retain inactive runtime log signatures."
+    },
+    {
+      "key": "retention.screenshot_days",
+      "value": 30,
+      "default": 30,
+      "source": "default",
+      "type": "integer",
+      "applies": "next_job",
+      "minimum": 1,
+      "description": "Days to retain UI check screenshots."
+    },
+    {
+      "key": "ui.keep_screenshots",
+      "value": false,
+      "default": false,
+      "source": "default",
+      "type": "boolean",
+      "applies": "next_job",
+      "description": "Keep Playwright screenshots captured during UI checks."
+    }
+  ],
+  "count": 22
+}

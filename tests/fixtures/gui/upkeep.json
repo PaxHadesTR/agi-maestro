@@ -1,0 +1,154 @@
+{
+  "enabled": true,
+  "last_check": "2026-12-23T12:00:00Z",
+  "actions": [
+    {
+      "action_id": "UPK-20261223T120000Z-a1b2c3d4",
+      "kind": "REPAIR",
+      "code": "audit_retry",
+      "subject": "alpha",
+      "project_key": "alpha",
+      "decided_by": "rule",
+      "status": "DONE",
+      "reason": "The newest audit of alpha failed because the verifier did not answer; queued a retry.",
+      "error": null,
+      "before": {
+        "job_state": "FAILED"
+      },
+      "after": {
+        "job_state": "QUEUED"
+      },
+      "metric": null,
+      "can_undo": false,
+      "created_at": "2026-12-23T12:00:00Z",
+      "updated_at": "2026-12-23T12:00:02Z"
+    },
+    {
+      "action_id": "UPK-20261223T110000Z-b2c3d4e5",
+      "kind": "TUNE",
+      "code": "time_limit",
+      "subject": "limits.audit_pass_seconds",
+      "project_key": null,
+      "decided_by": "rule",
+      "status": "KEPT",
+      "reason": "2 of the last 5 primary audits ended at the time limit; raised limits.audit_pass_seconds by half.",
+      "error": null,
+      "before": {
+        "limits.audit_pass_seconds": 900
+      },
+      "after": {
+        "limits.audit_pass_seconds": 1350
+      },
+      "metric": {
+        "success_rate_before": 0.6,
+        "median_seconds_before": 890
+      },
+      "can_undo": true,
+      "created_at": "2026-12-23T11:00:00Z",
+      "updated_at": "2026-12-23T11:00:01Z"
+    },
+    {
+      "action_id": "UPK-20261222T180000Z-c3d4e5f6",
+      "kind": "TUNE",
+      "code": "review",
+      "subject": "advisor_review",
+      "project_key": null,
+      "decided_by": "advisor",
+      "status": "DONE",
+      "reason": "Weekly advisor upkeep review completed.",
+      "error": null,
+      "before": null,
+      "after": {
+        "accepted": [
+          {
+            "key": "engine.max_quota_parks",
+            "value": 6
+          }
+        ],
+        "dropped": [],
+        "notes": "Audit runs finished cleanly once the primary pass limit was raised."
+      },
+      "metric": null,
+      "can_undo": false,
+      "created_at": "2026-12-22T18:00:00Z",
+      "updated_at": "2026-12-22T18:00:05Z"
+    },
+    {
+      "action_id": "UPK-20261221T090000Z-d4e5f6a7",
+      "kind": "REVERT",
+      "code": "advisor_tune",
+      "subject": "engine.max_jobs",
+      "project_key": null,
+      "decided_by": "rule",
+      "status": "REVERTED",
+      "reason": "Median duration slowed after raising engine.max_jobs; returned to previous value.",
+      "error": null,
+      "before": {
+        "engine.max_jobs": 4
+      },
+      "after": {
+        "engine.max_jobs": 2
+      },
+      "metric": {
+        "success_rate_before": 0.8,
+        "success_rate_after": 0.6
+      },
+      "can_undo": false,
+      "created_at": "2026-12-21T09:00:00Z",
+      "updated_at": "2026-12-21T09:00:01Z"
+    }
+  ],
+  "counts": {
+    "last_7_days": 4,
+    "failed_last_7_days": 0
+  },
+  "learned": [
+    {
+      "key": "limits.audit_pass_seconds",
+      "value": 1350,
+      "default": 900,
+      "reason": "2 of the last 5 primary audits ended at the time limit.",
+      "decided_by": "rule",
+      "set_at": "2026-12-23T11:00:00Z",
+      "action_id": "UPK-20261223T110000Z-b2c3d4e5"
+    }
+  ],
+  "review": {
+    "at": "2026-12-22T18:00:00Z",
+    "status": "DONE",
+    "notes": "Audit runs finished cleanly once the primary pass limit was raised.",
+    "accepted": [
+      {
+        "key": "engine.max_quota_parks",
+        "value": 6
+      }
+    ],
+    "dropped": []
+  },
+  "update": {
+    "mode": "notify",
+    "current": {
+      "version": "0.1.0",
+      "commit": "abc1234",
+      "source": "git"
+    },
+    "available": {
+      "version": "0.2.0",
+      "commit": "def5678",
+      "tag": "v0.2.0"
+    },
+    "status": "AVAILABLE",
+    "checked_at": "2026-12-23T11:30:00Z",
+    "reason": null,
+    "blockers": [],
+    "can_install": true,
+    "command": "agimaestro update",
+    "last_result": {
+      "status": "SUCCEEDED",
+      "from_version": "0.0.9",
+      "to_version": "0.1.0",
+      "finished_at": "2026-12-10T08:15:00Z",
+      "message": "Updated cleanly."
+    }
+  }
+}
